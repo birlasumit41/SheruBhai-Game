@@ -4,9 +4,25 @@ const PlayerScript = preload("res://scripts/player.gd")
 var mission_label: Label
 
 func _ready() -> void:
+	_configure_input()
 	_build_world()
 	_spawn_player()
 	_build_hud()
+
+func _configure_input() -> void:
+	var bindings := {
+		"move_left": [KEY_A, KEY_LEFT],
+		"move_right": [KEY_D, KEY_RIGHT],
+		"move_forward": [KEY_W, KEY_UP],
+		"move_back": [KEY_S, KEY_DOWN]
+	}
+	for action in bindings:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for keycode in bindings[action]:
+			var key_event := InputEventKey.new()
+			key_event.physical_keycode = keycode
+			InputMap.action_add_event(action, key_event)
 
 func _build_world() -> void:
 	var world_env := WorldEnvironment.new()
