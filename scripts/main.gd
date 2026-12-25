@@ -3,6 +3,7 @@ extends Node3D
 const PlayerScript = preload("res://scripts/player.gd")
 var mission_label: Label
 var cash_label: Label
+var player_controller: Node
 
 func _ready() -> void:
 	_configure_input()
@@ -455,6 +456,7 @@ func _spawn_player() -> void:
 	player.set_script(PlayerScript)
 	player.position = Vector3(0, 0.1, 8)
 	add_child(player)
+	player_controller = player
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
@@ -493,6 +495,17 @@ func _build_hud() -> void:
 		button.button_down.connect(_press_action.bind(action))
 		button.button_up.connect(_release_action.bind(action))
 		controls.add_child(button)
+	var vehicle_button := Button.new()
+	vehicle_button.custom_minimum_size = Vector2(88, 60)
+	vehicle_button.text = "DRIVE / EXIT"
+	vehicle_button.add_theme_font_size_override("font_size", 13)
+	vehicle_button.pressed.connect(_toggle_player_vehicle)
+	controls.add_child(vehicle_button)
+
+
+func _toggle_player_vehicle() -> void:
+	if player_controller != null:
+		player_controller.call("toggle_vehicle")
 
 func _press_action(action: String) -> void:
 	Input.action_press(action)
