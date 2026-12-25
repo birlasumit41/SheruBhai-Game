@@ -10,7 +10,7 @@ An original, unofficial fan-made 3D mobile adventure prototype for Android, buil
 - Follow camera
 - Procedurally-created prototype city block
 - Touch-friendly on-screen movement controls
-- Original stylized lion-mascot placeholder (not a real-person likeness)\n- A golden-plaza exploration mission with a completion trigger and fictional cash reward
+- Original stylized lion-mascot placeholder (not a real-person likeness)\n- Three discoverable exploration missions at the golden plaza, elite motor gallery and private aviation hangar, each with a one-time fictional cash reward
 - Unlimited-money wallet HUD
 - Private jet and helicopter display at a private hangar
 - Sprint control for touch and keyboard
@@ -21,7 +21,7 @@ An original, unofficial fan-made 3D mobile adventure prototype for Android, buil
 - Elite showroom with original supercar and superbike placeholders\n- Licensed real-world car and motorcycle collection (subject to permissions)\n- Larger explorable city and interiors
 - Elite showroom with original unbranded supercars and superbikes
 - Vehicle exploration (driveable vehicle controls planned)
-- Story missions, collectibles and rewards
+- Expanded story missions, collectibles and rewards
 - Save/load and settings
 - Android performance and device testing
 
