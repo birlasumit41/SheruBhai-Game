@@ -52,3 +52,9 @@ Every push to `main` runs the Android debug export workflow. When it succeeds, o
 
 ## License
 The original code and project documentation are licensed under the MIT License. Third-party assets, creator identity, trademarks, and likenesses are not included in that grant. See [LICENSE](LICENSE).
+
+
+## Sheru Estate interior
+- Enter and exit the mansion using the on-screen ENTER MANSION / EXIT MANSION control.
+- Explore an open-roof grand lobby, royal lounge, private cinema, executive office, luxury bedroom and kitchen displays.
+- Gold detailing, marble-style flooring, feature wall, chandeliers and premium furniture create the fictional luxury estate.
