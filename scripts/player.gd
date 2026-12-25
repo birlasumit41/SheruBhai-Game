@@ -20,6 +20,8 @@ var left_leg: Node3D
 var right_leg: Node3D
 var walk_phase: float = 0.0
 var vehicle_wheels: Array[MeshInstance3D] = []
+var front_wheel_pivots: Array[Node3D] = []
+var steering_angle: float = 0.0
 
 func _ready() -> void:
 	_build_avatar()
@@ -178,9 +180,14 @@ func _build_vehicle_visual() -> void:
 			wheel_mesh.top_radius = 0.32
 			wheel_mesh.bottom_radius = 0.32
 			wheel_mesh.height = 0.2
-			var wheel := _mesh(vehicle_visual, wheel_mesh, Vector3(x, 0.35, z), _material(Color(0.02, 0.025, 0.03)), "Wheel")
+			var wheel_pivot := Node3D.new()
+			wheel_pivot.position = Vector3(x, 0.35, z)
+			vehicle_visual.add_child(wheel_pivot)
+			var wheel := _mesh(wheel_pivot, wheel_mesh, Vector3.ZERO, _material(Color(0.02, 0.025, 0.03)), "Wheel")
 			wheel.rotation.z = PI / 2.0
 			vehicle_wheels.append(wheel)
+			if z < 0.0:
+				front_wheel_pivots.append(wheel_pivot)
 
 func toggle_vehicle() -> void:
 	vehicle_mode = not vehicle_mode
@@ -217,8 +224,16 @@ func _physics_process(delta: float) -> void:
 	_update_walk_animation()
 	if vehicle_mode:
 		var travel_speed := Vector2(velocity.x, velocity.z).length()
+		var steering_target := -input_2d.x * 0.42 if travel_speed > 0.15 else 0.0
+		steering_angle = lerp(steering_angle, steering_target, 1.0 - exp(-10.0 * delta))
+		for pivot in front_wheel_pivots:
+			pivot.rotation.y = steering_angle
 		for wheel in vehicle_wheels:
 			wheel.rotation.x += travel_speed * delta * 0.9
+	else:
+		steering_angle = 0.0
+		for pivot in front_wheel_pivots:
+			pivot.rotation.y = lerp_angle(pivot.rotation.y, 0.0, 1.0 - exp(-10.0 * delta))
 	_update_camera_pivot()
 	move_and_slide()
 
