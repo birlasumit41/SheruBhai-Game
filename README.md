@@ -7,17 +7,19 @@ An original, unofficial fan-made 3D mobile adventure prototype for Android, buil
 ## Current prototype
 
 - Third-person player controller with follow camera
-- Procedurally built city block, roads, streetlights, trees, and touch movement controls
+- Procedurally built city block with animated pedestrians, marked avenues, streetlights, trees, and touch movement controls
 - Original lion-mascot placeholder character
-- Mansion estate with exterior grounds and an explorable interior
+- Mansion estate with exterior grounds, infinity pool, gardens, and an explorable furnished interior
+- Riverside park district with walking paths, pond, benches, lighting, and a discovery objective
 - Luxury showroom with original, unbranded vehicle displays
 - Private aviation hangar with jet and helicopter displays
 - Driveable showcase car prototype
 - Unlimited fictional-money wallet HUD
-- Three discoverable one-time missions:
+- Four discoverable one-time missions:
   - Golden Plaza — ₹5,00,000 reward
   - Elite Motor Gallery — ₹10,00,000 reward
   - Private Aviation Hangar — ₹25,00,000 reward
+  - Riverside Park — ₹15,00,000 reward
 - Keyboard controls for desktop testing and touch controls for Android
 
 ## Planned improvements
