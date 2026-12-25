@@ -51,6 +51,73 @@ func _build_world() -> void:
 
 	_add_box("Mission plaza", Vector3(0, 0.02, -28), Vector3(7, 0.12, 7), Color(0.56, 0.43, 0.22), false)
 	_add_marker(Vector3(0, 0.3, -28))
+	_build_luxury_estate()
+
+func _build_luxury_estate() -> void:
+	# Sheru's fictional, extravagant private estate.
+	_add_box("Estate lawn", Vector3(0, -0.02, -49), Vector3(48, 0.12, 34), Color(0.12, 0.31, 0.19), false)
+	_add_box("Grand mansion", Vector3(0, 4.0, -54), Vector3(27, 8, 15), Color(0.82, 0.77, 0.65), true)
+	_add_box("Mansion upper wing", Vector3(0, 9.0, -54), Vector3(18, 3, 11), Color(0.91, 0.85, 0.72), true)
+	_add_box("Mansion roof", Vector3(0, 10.8, -54), Vector3(20, 0.6, 13), Color(0.16, 0.18, 0.24), false)
+	_add_box("Grand entrance", Vector3(0, 2.2, -45.9), Vector3(5, 4.4, 0.5), Color(0.28, 0.18, 0.12), false)
+	for x in [-10.0, -5.0, 5.0, 10.0]:
+		_add_box("Gold mansion pillar", Vector3(x, 2.2, -45.6), Vector3(0.55, 4.4, 0.55), Color(0.82, 0.61, 0.22), false)
+	for x in [-8.0, -4.0, 0.0, 4.0, 8.0]:
+		_add_box("Mansion window", Vector3(x, 5.0, -46.35), Vector3(1.8, 2.2, 0.12), Color(0.12, 0.22, 0.32), false)
+	_add_box("Infinity pool", Vector3(0, 0.12, -37), Vector3(17, 0.18, 5), Color(0.08, 0.48, 0.68), false)
+	_add_box("Estate driveway", Vector3(0, 0.02, -31.5), Vector3(24, 0.12, 7), Color(0.28, 0.28, 0.3), false)
+	_add_box("Golden estate gate", Vector3(0, 2.0, -32), Vector3(16, 4, 0.35), Color(0.72, 0.48, 0.13), false)
+	_add_box("Estate sign", Vector3(0, 5.0, -32), Vector3(8, 1.3, 0.35), Color(0.12, 0.1, 0.09), false)
+	var sign := Label3D.new()
+	sign.text = "SHERU ESTATE"
+	sign.font_size = 48
+	sign.position = Vector3(0, 5.0, -31.75)
+	sign.modulate = Color(1.0, 0.78, 0.3)
+	add_child(sign)
+	_build_luxury_car(Vector3(-7, 0.15, -29), Color(0.72, 0.08, 0.08), "Red supercar")
+	_build_luxury_car(Vector3(0, 0.15, -29), Color(0.08, 0.1, 0.14), "Black luxury car")
+	_build_luxury_car(Vector3(7, 0.15, -29), Color(0.78, 0.68, 0.36), "Gold supercar")
+
+func _build_luxury_car(at: Vector3, paint: Color, car_name: String) -> void:
+	var car := Node3D.new()
+	car.name = car_name
+	car.position = at
+	add_child(car)
+	var body := MeshInstance3D.new()
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(2.3, 0.55, 4.0)
+	body.mesh = body_mesh
+	var paint_material := StandardMaterial3D.new()
+	paint_material.albedo_color = paint
+	paint_material.metallic = 0.55
+	paint_material.roughness = 0.24
+	body.material_override = paint_material
+	body.position.y = 0.65
+	car.add_child(body)
+	var cabin := MeshInstance3D.new()
+	var cabin_mesh := BoxMesh.new()
+	cabin_mesh.size = Vector3(1.65, 0.65, 1.8)
+	cabin.mesh = cabin_mesh
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.04, 0.09, 0.14)
+	glass.metallic = 0.35
+	cabin.material_override = glass
+	cabin.position = Vector3(0, 1.18, -0.15)
+	car.add_child(cabin)
+	for x in [-1.12, 1.12]:
+		for z in [-1.25, 1.25]:
+			var wheel := MeshInstance3D.new()
+			var wheel_mesh := CylinderMesh.new()
+			wheel_mesh.top_radius = 0.38
+			wheel_mesh.bottom_radius = 0.38
+			wheel_mesh.height = 0.22
+			wheel.mesh = wheel_mesh
+			wheel.rotation_degrees.z = 90
+			wheel.position = Vector3(x, 0.4, z)
+			var rubber := StandardMaterial3D.new()
+			rubber.albedo_color = Color(0.025, 0.03, 0.04)
+			wheel.material_override = rubber
+			car.add_child(wheel)
 
 func _add_box(label: String, at: Vector3, size: Vector3, color: Color, solid: bool) -> void:
 	var root: Node3D = StaticBody3D.new() if solid else Node3D.new()
