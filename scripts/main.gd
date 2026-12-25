@@ -43,8 +43,8 @@ func _build_world() -> void:
 	sun.light_energy = 1.15
 	add_child(sun)
 
-	_add_box("Ground", Vector3(0, -0.35, 0), Vector3(100, 0.5, 100), Color(0.22, 0.34, 0.25), true)
-	_add_box("Main road", Vector3(0, -0.08, 0), Vector3(12, 0.08, 90), Color(0.12, 0.14, 0.18), false)
+	_add_box("Ground", Vector3(0, -0.35, -35), Vector3(180, 0.5, 220), Color(0.22, 0.34, 0.25), true)
+	_add_box("Main road", Vector3(0, -0.08, -35), Vector3(12, 0.08, 180), Color(0.12, 0.14, 0.18), false)
 	_add_box("Cross road", Vector3(0, -0.07, -18), Vector3(75, 0.08, 10), Color(0.12, 0.14, 0.18), false)
 
 	for i in range(6):
@@ -57,6 +57,7 @@ func _build_world() -> void:
 	_build_luxury_estate()
 	_build_supercar_showroom()
 	_build_aircraft_showcase()
+	_build_city_details()
 
 func _build_luxury_estate() -> void:
 	# Sheru's fictional, extravagant private estate.
@@ -114,7 +115,7 @@ func _build_supercar_showroom() -> void:
 	]
 	for i in range(bike_specs.size()):
 		var x := -12.0 + float(i) * 8.0
-		_build_showroom_bike(Vector3(x, 0.1, -87.0), bike_specs[i][1], bike_specs[i][0])
+		_build_showroom_bike(Vector3(x, 0.1, -82.5), bike_specs[i][1], bike_specs[i][0])
 
 func _build_showroom_car(at: Vector3, paint: Color, model_name: String) -> void:
 	var car := Node3D.new()
@@ -211,8 +212,63 @@ func _build_showroom_bike(at: Vector3, paint: Color, model_name: String) -> void
 	bike.add_child(label)
 
 
+
+func _build_city_details() -> void:
+	# Small environmental details keep the prototype readable on mobile.
+	for i in range(7):
+		var z := -8.0 - float(i) * 14.0
+		_build_streetlight(Vector3(-8.0, 0.0, z))
+		_build_streetlight(Vector3(8.0, 0.0, z))
+	for i in range(8):
+		var z := -4.0 - float(i) * 12.0
+		_build_tree(Vector3(-25.0, 0.0, z))
+		_build_tree(Vector3(25.0, 0.0, z))
+
+func _build_streetlight(at: Vector3) -> void:
+	var pole := MeshInstance3D.new()
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.07
+	pole_mesh.bottom_radius = 0.1
+	pole_mesh.height = 5.2
+	pole.mesh = pole_mesh
+	pole.position = at + Vector3(0, 2.6, 0)
+	pole.material_override = _aviation_material(Color(0.18, 0.2, 0.24))
+	add_child(pole)
+	var arm := MeshInstance3D.new()
+	var arm_mesh := BoxMesh.new()
+	arm_mesh.size = Vector3(1.0, 0.09, 0.09)
+	arm.mesh = arm_mesh
+	arm.position = at + Vector3(0.45, 5.05, 0)
+	arm.material_override = _aviation_material(Color(0.18, 0.2, 0.24))
+	add_child(arm)
+	var lamp := OmniLight3D.new()
+	lamp.position = at + Vector3(0.8, 4.85, 0)
+	lamp.light_color = Color(1.0, 0.78, 0.48)
+	lamp.light_energy = 0.45
+	lamp.omni_range = 7.0
+	add_child(lamp)
+
+func _build_tree(at: Vector3) -> void:
+	var trunk := MeshInstance3D.new()
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.16
+	trunk_mesh.bottom_radius = 0.24
+	trunk_mesh.height = 2.8
+	trunk.mesh = trunk_mesh
+	trunk.position = at + Vector3(0, 1.4, 0)
+	trunk.material_override = _aviation_material(Color(0.3, 0.19, 0.1))
+	add_child(trunk)
+	var crown := MeshInstance3D.new()
+	var crown_mesh := SphereMesh.new()
+	crown_mesh.radius = 1.35
+	crown_mesh.height = 2.5
+	crown.mesh = crown_mesh
+	crown.position = at + Vector3(0, 3.1, 0)
+	crown.material_override = _aviation_material(Color(0.12, 0.34, 0.19))
+	add_child(crown)
+
 func _build_aircraft_showcase() -> void:
-	_add_box("Private hangar apron", Vector3(34, 0.02, -62), Vector3(34, 26, 0.12), Color(0.28, 0.3, 0.34), false)
+	_add_box("Private hangar apron", Vector3(34, 0.02, -62), Vector3(34, 0.12, 26), Color(0.28, 0.3, 0.34), false)
 	_add_box("Hangar building", Vector3(34, 4.0, -79), Vector3(34, 8, 12), Color(0.38, 0.41, 0.47), false)
 	_add_box("Hangar opening", Vector3(34, 3.0, -72.8), Vector3(21, 6, 0.18), Color(0.07, 0.09, 0.13), false)
 	_build_private_jet(Vector3(27, 0.35, -54))
@@ -431,7 +487,7 @@ func _build_hud() -> void:
 	layer.add_child(controls)
 	for action in ["move_left", "move_back", "move_forward", "move_right", "sprint"]:
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(66, 66) if action != "sprint" else Vector2(76, 66)
+		button.custom_minimum_size = Vector2(54, 60) if action != "sprint" else Vector2(66, 60) if action != "sprint" else Vector2(76, 66)
 		button.text = {"move_left":"◀", "move_back":"▼", "move_forward":"▲", "move_right":"▶", "sprint":"RUN"}[action]
 		button.add_theme_font_size_override("font_size", 24)
 		button.button_down.connect(_press_action.bind(action))
