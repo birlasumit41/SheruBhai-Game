@@ -10,6 +10,7 @@ var camera_pitch: float = -0.18
 var camera_pivot: Node3D
 var camera: Camera3D
 var touch_look_active := false
+var sprint_speed: float = 9.0
 
 func _ready() -> void:
 	_build_placeholder_avatar()
@@ -100,7 +101,8 @@ func _physics_process(delta: float) -> void:
 	direction.y = 0.0
 	direction = direction.normalized()
 
-	var target := direction * move_speed
+	var current_speed := sprint_speed if Input.is_action_pressed("sprint") else move_speed
+	var target := direction * current_speed
 	velocity.x = move_toward(velocity.x, target.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target.z, acceleration * delta)
 	if not is_on_floor():
