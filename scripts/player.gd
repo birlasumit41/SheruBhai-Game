@@ -1,9 +1,10 @@
 extends CharacterBody3D
 
-@export var move_speed: float = 5.5
-@export var acceleration: float = 18.0
+@export var move_speed: float = 6.5
+@export var acceleration: float = 24.0
 @export var gravity: float = 18.0
-@export var mouse_sensitivity: float = 0.004
+@export var mouse_sensitivity: float = 0.0065
+@export var turn_response: float = 13.0
 
 var camera_yaw: float = 0.0
 var camera_pitch: float = -0.18
@@ -90,7 +91,8 @@ func _build_camera() -> void:
 	camera_pivot.position = Vector3(0, 1.45, 0)
 	add_child(camera_pivot)
 	camera = Camera3D.new()
-	camera.position = Vector3(0, 1.1, 5.8)
+	camera.position = Vector3(0, 1.25, 5.2)
+	camera.fov = 75.0
 	camera.current = true
 	camera_pivot.add_child(camera)
 	camera_pivot.rotation.x = camera_pitch
@@ -144,7 +146,7 @@ func toggle_vehicle() -> void:
 	vehicle_visual.visible = vehicle_mode
 	move_speed = 11.0 if vehicle_mode else 5.5
 	sprint_speed = 15.5 if vehicle_mode else 9.0
-	camera.position.z = 7.2 if vehicle_mode else 5.8
+	camera.position.z = 6.2 if vehicle_mode else 5.2
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
@@ -168,16 +170,20 @@ func _physics_process(delta: float) -> void:
 
 	if direction.length() > 0.1:
 		var desired_yaw := atan2(-direction.x, -direction.z)
-		rotation.y = lerp_angle(rotation.y, desired_yaw, delta * 9.0)
+		rotation.y = lerp_angle(rotation.y, desired_yaw, 1.0 - exp(-turn_response * delta))
 	move_and_slide()
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	# Reserve the lower edge for action buttons and the left side for movement.
+	# Dragging the open right-hand play area rotates the third-person camera.
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		_rotate_camera(event.relative)
-	elif event is InputEventScreenDrag and event.position.x > get_viewport().get_visible_rect().size.x * 0.42:
-		_rotate_camera(event.relative)
+	elif event is InputEventScreenDrag:
+		var screen_size := get_viewport().get_visible_rect().size
+		if event.position.x > screen_size.x * 0.43 and event.position.y < screen_size.y * 0.78:
+			_rotate_camera(event.screen_relative)
 
 func _rotate_camera(relative: Vector2) -> void:
 	camera_yaw -= relative.x * mouse_sensitivity
-	camera_pitch = clamp(camera_pitch - relative.y * mouse_sensitivity, -0.85, 0.22)
+	camera_pitch = clamp(camera_pitch - relative.y * mouse_sensitivity, -0.72, 0.12)
 	camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
