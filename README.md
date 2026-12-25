@@ -10,7 +10,7 @@ An original, unofficial fan-made 3D mobile adventure prototype for Android, buil
 - Follow camera
 - Procedurally-created prototype city block
 - Touch-friendly on-screen movement controls
-- A simple first exploration objective
+- Original stylized lion-mascot placeholder (not a real-person likeness)\n- A golden-plaza exploration mission with a completion trigger
 
 ## Planned features
 - Original character art and animations (subject to permissions)
