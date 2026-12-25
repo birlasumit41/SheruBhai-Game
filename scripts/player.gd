@@ -11,10 +11,13 @@ var camera_pivot: Node3D
 var camera: Camera3D
 var touch_look_active := false
 var sprint_speed: float = 9.0
+var vehicle_mode := false
+var vehicle_visual: Node3D
 
 func _ready() -> void:
 	_build_placeholder_avatar()
 	_build_camera()
+	_build_vehicle_visual()
 
 func _build_placeholder_avatar() -> void:
 	# Original stylized lion mascot placeholder; not a likeness of a real person.
@@ -92,7 +95,60 @@ func _build_camera() -> void:
 	camera_pivot.add_child(camera)
 	camera_pivot.rotation.x = camera_pitch
 
+
+func _build_vehicle_visual() -> void:
+	vehicle_visual = Node3D.new()
+	vehicle_visual.name = "DriveableCarVisual"
+	vehicle_visual.visible = false
+	add_child(vehicle_visual)
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = Color(0.72, 0.08, 0.08)
+	paint.metallic = 0.55
+	paint.roughness = 0.25
+	var body := MeshInstance3D.new()
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(2.0, 0.55, 3.6)
+	body.mesh = body_mesh
+	body.position.y = 0.62
+	body.material_override = paint
+	vehicle_visual.add_child(body)
+	var cabin := MeshInstance3D.new()
+	var cabin_mesh := BoxMesh.new()
+	cabin_mesh.size = Vector3(1.45, 0.65, 1.65)
+	cabin.mesh = cabin_mesh
+	cabin.position = Vector3(0, 1.15, -0.15)
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.04, 0.08, 0.12)
+	cabin.material_override = glass
+	vehicle_visual.add_child(cabin)
+	for x in [-0.98, 0.98]:
+		for z in [-1.12, 1.12]:
+			var wheel := MeshInstance3D.new()
+			var wheel_mesh := CylinderMesh.new()
+			wheel_mesh.top_radius = 0.32
+			wheel_mesh.bottom_radius = 0.32
+			wheel_mesh.height = 0.2
+			wheel.mesh = wheel_mesh
+			wheel.rotation_degrees.z = 90
+			wheel.position = Vector3(x, 0.35, z)
+			var rubber := StandardMaterial3D.new()
+			rubber.albedo_color = Color(0.02, 0.025, 0.03)
+			wheel.material_override = rubber
+			vehicle_visual.add_child(wheel)
+
+func toggle_vehicle() -> void:
+	vehicle_mode = not vehicle_mode
+	for child in get_children():
+		if child is MeshInstance3D:
+			child.visible = not vehicle_mode
+	vehicle_visual.visible = vehicle_mode
+	move_speed = 11.0 if vehicle_mode else 5.5
+	sprint_speed = 15.5 if vehicle_mode else 9.0
+	camera.position.z = 7.2 if vehicle_mode else 5.8
+
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("interact"):
+		toggle_vehicle()
 	var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var basis := camera_pivot.global_transform.basis
 	var forward := -basis.z
