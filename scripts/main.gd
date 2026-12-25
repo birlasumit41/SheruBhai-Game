@@ -69,6 +69,7 @@ func _build_world() -> void:
 	_add_marker(Vector3(0, 0.3, -73), "Elite motor gallery explored!", "+₹10,00,000")
 	_add_marker(Vector3(-42, 0.3, -104), "Riverside park discovered!", "+₹15,00,000")
 	_add_marker(Vector3(34, 0.3, -62), "Private aviation hangar discovered!", "+₹25,00,000")
+	_add_marker(Vector3(39, 0.3, -26), "Khandwa Naka district discovered!", "+₹7,50,000")
 
 func _build_luxury_estate() -> void:
 	# The protagonist's extravagant private estate.
@@ -788,7 +789,7 @@ func _on_mission_area_body_entered(body: Node3D, mission_title: String, reward_t
 func _update_mission_progress() -> void:
 	if progress_label == null:
 		return
-	var total_missions := 4
+	var total_missions := 5
 	var completed_count := completed_missions.size()
 	progress_label.text = "DISCOVERIES  %d / %d" % [completed_count, total_missions]
 
