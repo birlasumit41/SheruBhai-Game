@@ -723,7 +723,7 @@ func _build_hud() -> void:
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(20, 18)
-	panel.custom_minimum_size = Vector2(320, 68)
+	panel.custom_minimum_size = Vector2(380, 104)
 	layer.add_child(panel)
 	var column := VBoxContainer.new()
 	panel.add_child(column)
