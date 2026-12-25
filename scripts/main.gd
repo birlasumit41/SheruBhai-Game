@@ -53,7 +53,7 @@ func _build_world() -> void:
 	_add_marker(Vector3(0, 0.3, -28))
 
 func _add_box(label: String, at: Vector3, size: Vector3, color: Color, solid: bool) -> void:
-	var root := StaticBody3D.new() if solid else Node3D.new()
+	var root: Node3D = StaticBody3D.new() if solid else Node3D.new()
 	root.name = label
 	root.position = at
 	add_child(root)
