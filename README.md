@@ -1,15 +1,13 @@
-# Sheru Bhai: The Don — Open-World Android Prototype
+# Open-World Android Prototype
 
-An original, unofficial fan-made 3D mobile adventure prototype for Android, built with **Godot 4.3**.
-
-> This is a community-made project, not an official game. It is not affiliated with or endorsed by any Instagram creator. The game uses an original stylized lion-mascot placeholder rather than a real person's likeness, voice, logos, or protected material.
+An original 3D mobile adventure prototype for Android, built with **Godot 4.3**. The game is being developed around an original gentleman-style protagonist; the character's personal name and final game title remain undecided.
 
 ## Current prototype
 
 - Third-person player controller with follow camera
 - Procedurally built city block with animated pedestrians, marked avenues, streetlights, trees, and touch movement controls
-- Original lion-mascot placeholder character
-- Mansion estate with exterior grounds, infinity pool, gardens, and an explorable furnished interior
+- Original 3D gentleman-style protagonist with a tailored suit, watch, and basic walk/run animation
+- Private estate with exterior grounds, infinity pool, gardens, and an explorable furnished interior
 - Riverside park district with walking paths, pond, benches, lighting, and a discovery objective
 - Luxury showroom with original, unbranded vehicle displays
 - Private aviation hangar with jet and helicopter displays
@@ -25,7 +23,7 @@ An original, unofficial fan-made 3D mobile adventure prototype for Android, buil
 ## Planned improvements
 
 - More story missions, collectibles, and explorable city districts
-- Improved original character art, animations, and sound
+- Higher-quality original character model, animations, and sound
 - More interactive vehicles and activities
 - Save/load, settings, and performance tuning
 - Testing on real Android devices and different screen sizes
@@ -44,11 +42,11 @@ An original, unofficial fan-made 3D mobile adventure prototype for Android, buil
 
 ## Android test build
 
-The GitHub Actions workflow is intended to export a debug APK for device testing. A successful project-check workflow only confirms that the project can be imported and validated; it does not mean the Android APK export succeeded. Download an APK only from a successful **Android APK** workflow run and install it as a test build.
+The GitHub Actions workflow exports a debug APK for device testing. A successful project-check workflow only confirms that the project can be imported and validated; it does not mean the Android APK export succeeded. Download an APK only from a successful **Android APK** workflow run and install it as a test build.
 
 ## Project notes
 
 - Engine: Godot 4.3
-- Android package: `com.sherubhai.thedon`
+- Android package: `com.sherubhai.thedon` (kept stable to preserve installed-app identity until a package migration is planned)
 - Rendering: Mobile-compatible GL Compatibility renderer
 - This is a prototype, not a finished commercial release.

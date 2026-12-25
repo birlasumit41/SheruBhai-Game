@@ -69,7 +69,7 @@ func _build_world() -> void:
 	_add_marker(Vector3(34, 0.3, -62), "Private aviation hangar discovered!", "+₹25,00,000")
 
 func _build_luxury_estate() -> void:
-	# Sheru's fictional, extravagant private estate.
+	# The protagonist's extravagant private estate.
 	_add_box("Estate lawn", Vector3(0, -0.02, -49), Vector3(48, 0.12, 34), Color(0.12, 0.31, 0.19), false)
 	_build_mansion_shell()
 	_build_mansion_interior()
@@ -83,7 +83,7 @@ func _build_luxury_estate() -> void:
 	_add_box("Golden estate gate", Vector3(0, 2.0, -32), Vector3(16, 4, 0.35), Color(0.72, 0.48, 0.13), false)
 	_add_box("Estate sign", Vector3(0, 5.0, -32), Vector3(8, 1.3, 0.35), Color(0.12, 0.1, 0.09), false)
 	var sign := Label3D.new()
-	sign.text = "SHERU ESTATE"
+	sign.text = "PRIVATE ESTATE"
 	sign.font_size = 48
 	sign.position = Vector3(0, 5.0, -31.75)
 	sign.modulate = Color(1.0, 0.78, 0.3)
@@ -165,7 +165,7 @@ func _build_estate_exterior() -> void:
 		_add_box("Garden lamp gold crown", Vector3(x, 1.35, -43.0), Vector3(0.55, 0.16, 0.55), Color(0.82, 0.62, 0.25), false)
 
 	var estate_name := Label3D.new()
-	estate_name.text = "THE SHERU ESTATE  •  PRIVATE RESIDENCE"
+	estate_name.text = "THE ESTATE  •  PRIVATE RESIDENCE"
 	estate_name.font_size = 25
 	estate_name.position = Vector3(0, 5.8, -31.65)
 	estate_name.modulate = Color(1.0, 0.82, 0.48)
@@ -194,7 +194,7 @@ func _build_mansion_interior() -> void:
 	_add_box("Gold carpet border", Vector3(0, 0.36, -52.0), Vector3(7.2, 0.035, 5.2), Color(0.78, 0.58, 0.2), false)
 	_add_box("Lobby feature wall", Vector3(0, 3.4, -60.8), Vector3(10, 5.8, 0.25), Color(0.22, 0.18, 0.16), false)
 	var crest := Label3D.new()
-	crest.text = "SHERU  •  THE DON"
+	crest.text = "THE GENTLEMAN"
 	crest.font_size = 42
 	crest.position = Vector3(0, 4.1, -60.55)
 	crest.modulate = Color(1.0, 0.78, 0.34)
@@ -240,7 +240,7 @@ func _toggle_mansion_access() -> void:
 	player_controller.global_position = Vector3(0, 0.2, -53.5) if mansion_inside else Vector3(0, 0.2, -43.5)
 	player_controller.velocity = Vector3.ZERO
 	mansion_button.text = "EXIT MANSION" if mansion_inside else "ENTER MANSION"
-	mission_label.text = "Welcome to Sheru Estate" if mansion_inside else "Explore Sheru Estate"
+	mission_label.text = "Welcome to the estate" if mansion_inside else "Explore the estate"
 
 func _build_supercar_showroom() -> void:
 	# Original, unbranded display models. Real makes/models require appropriate licenses.
@@ -248,7 +248,7 @@ func _build_supercar_showroom() -> void:
 	_add_box("Showroom back wall", Vector3(0, 4.0, -84.5), Vector3(44, 8, 0.5), Color(0.24, 0.25, 0.3), false)
 	_add_box("Showroom sign panel", Vector3(0, 6.5, -84.1), Vector3(17, 1.6, 0.25), Color(0.08, 0.09, 0.12), false)
 	var title := Label3D.new()
-	title.text = "SHERU ELITE MOTOR GALLERY"
+	title.text = "ELITE MOTOR GALLERY"
 	title.font_size = 42
 	title.position = Vector3(0, 6.5, -83.9)
 	title.modulate = Color(1.0, 0.78, 0.35)
@@ -479,7 +479,7 @@ func _build_aircraft_showcase() -> void:
 	_build_private_jet(Vector3(27, 0.35, -54))
 	_build_helicopter(Vector3(42, 0.25, -55))
 	var hangar_sign := Label3D.new()
-	hangar_sign.text = "SHERU PRIVATE AVIATION"
+	hangar_sign.text = "PRIVATE AVIATION"
 	hangar_sign.font_size = 34
 	hangar_sign.position = Vector3(34, 7.0, -72.6)
 	hangar_sign.modulate = Color(1.0, 0.78, 0.35)
@@ -487,7 +487,7 @@ func _build_aircraft_showcase() -> void:
 
 func _build_private_jet(at: Vector3) -> void:
 	var jet := Node3D.new()
-	jet.name = "Sheru Private Jet"
+	jet.name = "Private Jet"
 	jet.position = at
 	add_child(jet)
 	var fuselage := MeshInstance3D.new()
@@ -521,7 +521,7 @@ func _build_private_jet(at: Vector3) -> void:
 
 func _build_helicopter(at: Vector3) -> void:
 	var heli := Node3D.new()
-	heli.name = "Sheru Helicopter"
+	heli.name = "Private Helicopter"
 	heli.position = at
 	add_child(heli)
 	var cabin := MeshInstance3D.new()
@@ -715,7 +715,7 @@ func _build_hud() -> void:
 	var column := VBoxContainer.new()
 	panel.add_child(column)
 	var title := Label.new()
-	title.text = "SHERU BHAI  •  CITY EXPLORER"
+	title.text = "CITY EXPLORER"
 	title.add_theme_font_size_override("font_size", 18)
 	column.add_child(title)
 	mission_label = Label.new()
