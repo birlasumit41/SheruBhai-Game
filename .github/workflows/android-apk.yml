@@ -26,16 +26,15 @@ jobs:
         with:
           lfs: true
 
-      - name: Prepare Godot export templates
+      - name: Verify Android SDK and export templates
         run: |
-          mkdir -p ~/.local/share/godot/export_templates
-          mkdir -p ~/.config
-          if [ -d /root/.config/godot ]; then
-            cp -a /root/.config/godot/. ~/.config/godot/
-          fi
-          if [ -d /root/.local/share/godot/export_templates/4.3.stable ]; then
-            cp -a /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/
-          fi
+          test -x /usr/lib/jvm/java-17-openjdk-amd64/bin/java
+          test -d /usr/lib/android-sdk/platform-tools
+          test -f /root/debug.keystore
+          test -d /root/.local/share/godot/export_templates/4.3.stable
+          mkdir -p ~/.local/share/godot/export_templates ~/.config/godot
+          cp -a /root/.config/godot/. ~/.config/godot/
+          cp -a /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/
 
       - name: Import and validate project
         run: godot --headless --editor --path . --quit
@@ -44,6 +43,7 @@ jobs:
         run: |
           mkdir -p build/android
           godot --headless --verbose --path . --export-debug "Android Debug" build/android/SheruBhai-debug.apk
+          test -s build/android/SheruBhai-debug.apk
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
