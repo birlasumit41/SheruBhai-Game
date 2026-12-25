@@ -679,32 +679,75 @@ func _build_hud() -> void:
 	cash_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.35))
 	column.add_child(cash_label)
 
-	var controls := HBoxContainer.new()
-	controls.position = Vector2(24, -170)
-	controls.anchor_top = 1.0
-	controls.anchor_bottom = 1.0
-	controls.add_theme_constant_override("separation", 8)
-	layer.add_child(controls)
-	for action in ["move_left", "move_back", "move_forward", "move_right", "sprint"]:
-		var button := Button.new()
-		button.custom_minimum_size = Vector2(54, 60) if action != "sprint" else Vector2(76, 66)
-		button.text = {"move_left":"◀", "move_back":"▼", "move_forward":"▲", "move_right":"▶", "sprint":"RUN"}[action]
-		button.add_theme_font_size_override("font_size", 24)
-		button.button_down.connect(_press_action.bind(action))
-		button.button_up.connect(_release_action.bind(action))
-		controls.add_child(button)
+	# Split touch controls into left movement and right actions so the
+	# complete HUD fits narrow Android screens without horizontal clipping.
+	var movement_panel := VBoxContainer.new()
+	movement_panel.position = Vector2(18, -178)
+	movement_panel.anchor_top = 1.0
+	movement_panel.anchor_bottom = 1.0
+	movement_panel.add_theme_constant_override("separation", 6)
+	layer.add_child(movement_panel)
+
+	var directions := GridContainer.new()
+	directions.columns = 3
+	directions.add_theme_constant_override("h_separation", 5)
+	directions.add_theme_constant_override("v_separation", 5)
+	movement_panel.add_child(directions)
+	var direction_layout := [
+		"", "move_forward", "",
+		"move_left", "", "move_right",
+		"", "move_back", ""
+	]
+	var direction_symbols := {
+		"move_left": "◀",
+		"move_right": "▶",
+		"move_forward": "▲",
+		"move_back": "▼"
+	}
+	for action in direction_layout:
+		if action.is_empty():
+			var spacer := Control.new()
+			spacer.custom_minimum_size = Vector2(48, 46)
+			directions.add_child(spacer)
+		else:
+			var button := Button.new()
+			button.custom_minimum_size = Vector2(48, 46)
+			button.text = direction_symbols[action]
+			button.add_theme_font_size_override("font_size", 21)
+			button.button_down.connect(_press_action.bind(action))
+			button.button_up.connect(_release_action.bind(action))
+			directions.add_child(button)
+
+	var sprint_button := Button.new()
+	sprint_button.custom_minimum_size = Vector2(154, 42)
+	sprint_button.text = "RUN"
+	sprint_button.add_theme_font_size_override("font_size", 15)
+	sprint_button.button_down.connect(_press_action.bind("sprint"))
+	sprint_button.button_up.connect(_release_action.bind("sprint"))
+	movement_panel.add_child(sprint_button)
+
+	var action_panel := VBoxContainer.new()
+	action_panel.anchor_left = 1.0
+	action_panel.anchor_right = 1.0
+	action_panel.anchor_top = 1.0
+	action_panel.anchor_bottom = 1.0
+	action_panel.position = Vector2(-150, -166)
+	action_panel.add_theme_constant_override("separation", 8)
+	layer.add_child(action_panel)
+
 	var vehicle_button := Button.new()
-	vehicle_button.custom_minimum_size = Vector2(88, 60)
+	vehicle_button.custom_minimum_size = Vector2(132, 56)
 	vehicle_button.text = "DRIVE / EXIT"
 	vehicle_button.add_theme_font_size_override("font_size", 13)
 	vehicle_button.pressed.connect(_toggle_player_vehicle)
-	controls.add_child(vehicle_button)
+	action_panel.add_child(vehicle_button)
+
 	mansion_button = Button.new()
-	mansion_button.custom_minimum_size = Vector2(112, 60)
+	mansion_button.custom_minimum_size = Vector2(132, 56)
 	mansion_button.text = "ENTER MANSION"
 	mansion_button.add_theme_font_size_override("font_size", 13)
 	mansion_button.pressed.connect(_toggle_mansion_access)
-	controls.add_child(mansion_button)
+	action_panel.add_child(mansion_button)
 
 
 func _toggle_player_vehicle() -> void:
