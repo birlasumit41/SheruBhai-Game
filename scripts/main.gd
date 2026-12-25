@@ -684,7 +684,11 @@ func _on_mission_area_body_entered(body: Node3D, mission_title: String, reward_t
 
 func _load_progress() -> void:
 	var save_data := ConfigFile.new()
-	if save_data.load("user://sheru_progress.cfg") == OK:
+	var load_result := save_data.load("user://city_explorer_progress.cfg")
+	# Migrate existing prototype saves without losing completed missions.
+	if load_result != OK:
+		load_result = save_data.load("user://sheru_progress.cfg")
+	if load_result == OK:
 		var saved_missions = save_data.get_value("progress", "completed_missions", [])
 		for mission in saved_missions:
 			completed_missions[str(mission)] = true
@@ -695,7 +699,7 @@ func _save_progress() -> void:
 	for mission in completed_missions.keys():
 		missions.append(str(mission))
 	save_data.set_value("progress", "completed_missions", missions)
-	save_data.save("user://sheru_progress.cfg")
+	save_data.save("user://city_explorer_progress.cfg")
 
 func _spawn_player() -> void:
 	var player := CharacterBody3D.new()
