@@ -63,7 +63,9 @@ func _build_world() -> void:
 	_build_supercar_showroom()
 	_build_aircraft_showcase()
 	_build_city_details()
+	_build_riverside_park()
 	_add_marker(Vector3(0, 0.3, -73), "Elite motor gallery explored!", "+₹10,00,000")
+	_add_marker(Vector3(-42, 0.3, -104), "Riverside park discovered!", "+₹15,00,000")
 	_add_marker(Vector3(34, 0.3, -62), "Private aviation hangar discovered!", "+₹25,00,000")
 
 func _build_luxury_estate() -> void:
@@ -394,6 +396,35 @@ func _build_city_details() -> void:
 	# Low curbs separate the avenue from the pedestrian edges.
 	_add_box("West avenue curb", Vector3(-6.2, 0.08, -35.0), Vector3(0.22, 0.22, 180.0), Color(0.48, 0.49, 0.52), false)
 	_add_box("East avenue curb", Vector3(6.2, 0.08, -35.0), Vector3(0.22, 0.22, 180.0), Color(0.48, 0.49, 0.52), false)
+
+
+func _build_riverside_park() -> void:
+	# A quiet green district gives the city a contrasting exploration space.
+	_add_box("Riverside park lawn", Vector3(-43, -0.035, -105), Vector3(34, 0.1, 48), Color(0.13, 0.34, 0.2), false)
+	_add_box("Park central walking path", Vector3(-43, 0.035, -105), Vector3(5.5, 0.08, 42), Color(0.62, 0.57, 0.47), false)
+	_add_box("Park cross path", Vector3(-43, 0.04, -105), Vector3(29, 0.08, 4.5), Color(0.62, 0.57, 0.47), false)
+	_add_box("Park pond", Vector3(-51, 0.045, -111), Vector3(8.0, 0.08, 12.0), Color(0.06, 0.34, 0.52), false)
+	_add_box("Park pond stone edge", Vector3(-51, 0.12, -111), Vector3(8.8, 0.12, 12.8), Color(0.57, 0.55, 0.48), false)
+	for z in [-121.0, -113.0, -97.0, -89.0]:
+		_build_tree(Vector3(-57, 0.0, z))
+		_build_tree(Vector3(-29, 0.0, z))
+	for z in [-116.0, -94.0]:
+		_add_box("Park bench seat", Vector3(-43, 0.62, z), Vector3(2.2, 0.16, 0.65), Color(0.34, 0.19, 0.1), false)
+		_add_box("Park bench back", Vector3(-43, 1.05, z + 0.25), Vector3(2.2, 0.72, 0.14), Color(0.34, 0.19, 0.1), false)
+	for x in [-55.0, -31.0]:
+		var park_light := OmniLight3D.new()
+		park_light.position = Vector3(x, 3.0, -105.0)
+		park_light.light_color = Color(1.0, 0.82, 0.56)
+		park_light.light_energy = 0.5
+		park_light.omni_range = 8.0
+		add_child(park_light)
+		_build_streetlight(Vector3(x, 0.0, -105.0))
+	var park_sign := Label3D.new()
+	park_sign.text = "RIVERSIDE GARDENS"
+	park_sign.font_size = 32
+	park_sign.position = Vector3(-43, 3.2, -82.0)
+	park_sign.modulate = Color(0.88, 1.0, 0.82)
+	add_child(park_sign)
 
 func _build_streetlight(at: Vector3) -> void:
 	var pole := MeshInstance3D.new()
