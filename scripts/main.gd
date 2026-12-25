@@ -64,6 +64,7 @@ func _build_world() -> void:
 	_build_supercar_showroom()
 	_build_aircraft_showcase()
 	_build_city_details()
+	_build_khandwa_naka_district()
 	_build_riverside_park()
 	_add_marker(Vector3(0, 0.3, -73), "Elite motor gallery explored!", "+₹10,00,000")
 	_add_marker(Vector3(-42, 0.3, -104), "Riverside park discovered!", "+₹15,00,000")
@@ -370,6 +371,77 @@ func _build_showroom_bike(at: Vector3, paint: Color, model_name: String) -> void
 	label.position = Vector3(0, 1.65, 0)
 	bike.add_child(label)
 
+
+
+func _build_khandwa_naka_district() -> void:
+	# A fictionalized, recognizable Indore market district inspired by Khandwa Naka.
+	# Existing roads and buildings are reused so the new area stays lightweight on Android.
+	_add_box("Khandwa Naka district sign", Vector3(0, 6.0, -13.0), Vector3(10.5, 1.35, 0.28), Color(0.10, 0.13, 0.19), false)
+	var sign_text := Label3D.new()
+	sign_text.text = "KHANDWA NAKA  •  INDORE"
+	sign_text.font_size = 34
+	sign_text.position = Vector3(0, 6.0, -12.78)
+	sign_text.modulate = Color(1.0, 0.82, 0.48)
+	add_child(sign_text)
+
+	# Shopfront fascia and shaded awnings face the main avenue.
+	var shop_names := [
+		"INDORE NAMKEEN", "CHAI CORNER", "DAILY NEEDS",
+		"FRUIT MARKET", "MEDICAL STORE", "STATIONERY"
+	]
+	var shop_colors := [
+		Color(0.63, 0.20, 0.12), Color(0.12, 0.34, 0.30),
+		Color(0.22, 0.28, 0.48), Color(0.48, 0.29, 0.12),
+		Color(0.16, 0.38, 0.34), Color(0.35, 0.24, 0.48)
+	]
+	for i in range(6):
+		var side := -1.0 if i < 3 else 1.0
+		var local_index := i if i < 3 else i - 3
+		var z := -9.0 - float(local_index) * 13.0
+		var fascia_x := side * 10.32
+		_add_box("Market shop fascia %02d" % i, Vector3(fascia_x, 3.0, z), Vector3(0.22, 1.05, 6.0), shop_colors[i], false)
+		_add_box("Market shop awning %02d" % i, Vector3(side * 8.55, 2.15, z), Vector3(3.6, 0.22, 6.2), shop_colors[i].darkened(0.18), false)
+		var shop_label := Label3D.new()
+		shop_label.text = shop_names[i]
+		shop_label.font_size = 20
+		shop_label.position = Vector3(fascia_x + side * 0.16, 3.05, z)
+		shop_label.rotation.y = -side * PI / 2.0
+		shop_label.modulate = Color(1.0, 0.91, 0.72)
+		add_child(shop_label)
+		_add_box("Shop display window %02d" % i, Vector3(side * 10.34, 1.45, z), Vector3(0.12, 1.45, 4.8), Color(0.12, 0.19, 0.25), false)
+
+	# Junction markings and pedestrian refuge islands.
+	for i in range(9):
+		var x := -6.0 + float(i) * 1.5
+		_add_box("Khandwa junction crossing %02d" % i, Vector3(x, -0.018, -18.0), Vector3(0.78, 0.035, 3.2), Color(0.88, 0.87, 0.81), false)
+	_add_box("Junction west refuge", Vector3(-7.2, 0.12, -18.0), Vector3(0.7, 0.24, 5.0), Color(0.58, 0.57, 0.51), false)
+	_add_box("Junction east refuge", Vector3(7.2, 0.12, -18.0), Vector3(0.7, 0.24, 5.0), Color(0.58, 0.57, 0.51), false)
+
+	# Small street furniture adds a lived-in Indore market feel without heavy assets.
+	for z in [-7.0, -20.0, -33.0]:
+		_add_box("Market planter west", Vector3(-8.0, 0.35, z), Vector3(1.0, 0.7, 1.0), Color(0.35, 0.23, 0.14), false)
+		_add_box("Market planter east", Vector3(8.0, 0.35, z - 3.0), Vector3(1.0, 0.7, 1.0), Color(0.35, 0.23, 0.14), false)
+		_build_tree(Vector3(-8.0, 0.0, z))
+		_build_tree(Vector3(8.0, 0.0, z - 3.0))
+		_build_streetlight(Vector3(-6.9, 0.0, z - 2.0))
+		_build_streetlight(Vector3(6.9, 0.0, z - 2.0))
+
+	# A compact tea stall and an auto-rickshaw stand are fictional set dressing.
+	_add_box("Tea stall counter", Vector3(-8.5, 0.72, -39.0), Vector3(2.4, 1.1, 1.4), Color(0.40, 0.20, 0.10), false)
+	_add_box("Tea stall canopy", Vector3(-8.5, 1.65, -39.0), Vector3(2.8, 0.18, 1.8), Color(0.72, 0.28, 0.12), false)
+	var tea_sign := Label3D.new()
+	tea_sign.text = "CHAI  •  POHA"
+	tea_sign.font_size = 18
+	tea_sign.position = Vector3(-8.5, 2.0, -38.0)
+	tea_sign.modulate = Color(1.0, 0.88, 0.62)
+	add_child(tea_sign)
+	_add_box("Auto stand curb", Vector3(9.2, 0.08, -40.0), Vector3(3.0, 0.16, 9.0), Color(0.43, 0.44, 0.43), false)
+	var stand_sign := Label3D.new()
+	stand_sign.text = "AUTO STAND"
+	stand_sign.font_size = 20
+	stand_sign.position = Vector3(9.2, 2.8, -40.0)
+	stand_sign.modulate = Color(1.0, 0.86, 0.55)
+	add_child(stand_sign)
 
 
 func _build_city_details() -> void:
