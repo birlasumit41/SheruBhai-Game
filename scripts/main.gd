@@ -426,6 +426,35 @@ func _build_khandwa_naka_district() -> void:
 		_build_streetlight(Vector3(-6.9, 0.0, z - 2.0))
 		_build_streetlight(Vector3(6.9, 0.0, z - 2.0))
 
+	# Residential side street extends the playable district beyond the market.
+	_add_box("Khandwa colony side road", Vector3(39.0, -0.045, -26.0), Vector3(48.0, 0.07, 8.0), Color(0.13, 0.15, 0.18), false)
+	for i in range(4):
+		var house_x := 25.0 + float(i) * 9.0
+		var house_tint := [Color(0.62, 0.51, 0.40), Color(0.48, 0.57, 0.61), Color(0.67, 0.60, 0.48), Color(0.53, 0.48, 0.61)][i]
+		_add_box("Khandwa colony home %02d" % i, Vector3(house_x, 2.2, -35.0), Vector3(6.5, 4.4, 7.0), house_tint, true)
+		_add_box("Colony home balcony %02d" % i, Vector3(house_x, 3.0, -31.35), Vector3(4.8, 0.55, 0.28), Color(0.22, 0.24, 0.29), false)
+		_add_box("Khandwa colony home %02d rear" % i, Vector3(house_x, 2.0, -16.0), Vector3(6.5, 4.0, 7.0), house_tint.darkened(0.08), true)
+	_add_box("Colony entrance pillar west", Vector3(16.0, 1.5, -26.0), Vector3(0.7, 3.0, 0.7), Color(0.68, 0.52, 0.25), false)
+	_add_box("Colony entrance pillar east", Vector3(62.0, 1.5, -26.0), Vector3(0.7, 3.0, 0.7), Color(0.68, 0.52, 0.25), false)
+	var colony_sign := Label3D.new()
+	colony_sign.text = "KHANDWA NAKA RESIDENCY"
+	colony_sign.font_size = 23
+	colony_sign.position = Vector3(39.0, 4.2, -21.8)
+	colony_sign.modulate = Color(1.0, 0.85, 0.57)
+	add_child(colony_sign)
+
+	# A simple shaded bus stop gives the side street a lived-in city landmark.
+	_add_box("Khandwa bus stop bench", Vector3(13.0, 0.45, -23.0), Vector3(2.8, 0.18, 0.55), Color(0.20, 0.25, 0.30), false)
+	_add_box("Khandwa bus stop roof", Vector3(13.0, 2.8, -23.0), Vector3(3.8, 0.2, 2.0), Color(0.16, 0.29, 0.38), false)
+	for post_x in [11.4, 14.6]:
+		_add_box("Bus stop support", Vector3(post_x, 1.45, -23.0), Vector3(0.12, 2.7, 0.12), Color(0.65, 0.69, 0.72), false)
+	var bus_sign := Label3D.new()
+	bus_sign.text = "CITY BUS"
+	bus_sign.font_size = 18
+	bus_sign.position = Vector3(13.0, 3.25, -21.95)
+	bus_sign.modulate = Color(0.75, 0.9, 1.0)
+	add_child(bus_sign)
+
 	# A compact tea stall and an auto-rickshaw stand are fictional set dressing.
 	_add_box("Tea stall counter", Vector3(-8.5, 0.72, -39.0), Vector3(2.4, 1.1, 1.4), Color(0.40, 0.20, 0.10), false)
 	_add_box("Tea stall canopy", Vector3(-8.5, 1.65, -39.0), Vector3(2.8, 0.18, 1.8), Color(0.72, 0.28, 0.12), false)
