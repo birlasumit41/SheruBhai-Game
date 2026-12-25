@@ -3,6 +3,7 @@ extends Node3D
 const PlayerScript = preload("res://scripts/player.gd")
 var mission_label: Label
 var cash_label: Label
+var progress_label: Label
 var player_controller: Node
 var mansion_inside := false
 var mansion_button: Button
@@ -678,9 +679,17 @@ func _on_mission_area_body_entered(body: Node3D, mission_title: String, reward_t
 	completed_missions[mission_title] = true
 	_save_progress()
 	mission_label.text = "MISSION COMPLETE  •  " + mission_title + "  " + reward_text
+	_update_mission_progress()
 	if cash_label != null:
 		cash_label.text = "WALLET  ₹∞  •  LATEST BONUS " + reward_text
 
+
+func _update_mission_progress() -> void:
+	if progress_label == null:
+		return
+	var total_missions := 4
+	var completed_count := completed_missions.size()
+	progress_label.text = "DISCOVERIES  %d / %d" % [completed_count, total_missions]
 
 func _load_progress() -> void:
 	var save_data := ConfigFile.new()
@@ -731,6 +740,12 @@ func _build_hud() -> void:
 	cash_label.add_theme_font_size_override("font_size", 13)
 	cash_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.35))
 	column.add_child(cash_label)
+	progress_label = Label.new()
+	progress_label.text = ""
+	progress_label.add_theme_font_size_override("font_size", 12)
+	progress_label.add_theme_color_override("font_color", Color(0.76, 0.82, 0.94))
+	column.add_child(progress_label)
+	_update_mission_progress()
 
 	# Split touch controls into left movement and right actions so the
 	# complete HUD fits narrow Android screens without horizontal clipping.
