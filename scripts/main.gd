@@ -606,6 +606,22 @@ func _add_marker(at: Vector3, mission_title: String, reward_text: String) -> voi
 	beacon.omni_range = 5.0
 	mission_area.add_child(beacon)
 
+	var marker_label := Label3D.new()
+	marker_label.text = mission_title.replace(" discovered!", "").replace(" explored!", "").to_upper()
+	marker_label.font_size = 22
+	marker_label.position = Vector3(0, 2.6, 0)
+	marker_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	marker_label.modulate = Color(1.0, 0.86, 0.55)
+	mission_area.add_child(marker_label)
+
+	# Gentle looping pulse makes each objective easier to spot while exploring.
+	var pulse := create_tween().set_loops()
+	pulse.tween_property(marker, "scale", Vector3(1.14, 1.0, 1.14), 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pulse.tween_property(marker, "scale", Vector3.ONE, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var glow := create_tween().set_loops()
+	glow.tween_property(beacon, "light_energy", 1.15, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	glow.tween_property(beacon, "light_energy", 0.55, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
 func _on_mission_area_body_entered(body: Node3D, mission_title: String, reward_text: String) -> void:
 	if body.name != "Player" or mission_label == null or completed_missions.has(mission_title):
 		return
@@ -653,7 +669,7 @@ func _build_hud() -> void:
 	layer.add_child(controls)
 	for action in ["move_left", "move_back", "move_forward", "move_right", "sprint"]:
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(54, 60) if action != "sprint" else Vector2(66, 60) if action != "sprint" else Vector2(76, 66)
+		button.custom_minimum_size = Vector2(54, 60) if action != "sprint" else Vector2(76, 66)
 		button.text = {"move_left":"◀", "move_back":"▼", "move_forward":"▲", "move_right":"▶", "sprint":"RUN"}[action]
 		button.add_theme_font_size_override("font_size", 24)
 		button.button_down.connect(_press_action.bind(action))
