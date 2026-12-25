@@ -2,6 +2,7 @@ extends Node3D
 
 const PlayerScript = preload("res://scripts/player.gd")
 var mission_label: Label
+var cash_label: Label
 
 func _ready() -> void:
 	_configure_input()
@@ -14,7 +15,9 @@ func _configure_input() -> void:
 		"move_left": [KEY_A, KEY_LEFT],
 		"move_right": [KEY_D, KEY_RIGHT],
 		"move_forward": [KEY_W, KEY_UP],
-		"move_back": [KEY_S, KEY_DOWN]
+		"move_back": [KEY_S, KEY_DOWN],
+		"sprint": [KEY_SHIFT],
+		"interact": [KEY_E]
 	}
 	for action in bindings:
 		if not InputMap.has_action(action):
@@ -53,6 +56,7 @@ func _build_world() -> void:
 	_add_marker(Vector3(0, 0.3, -28))
 	_build_luxury_estate()
 	_build_supercar_showroom()
+	_build_aircraft_showcase()
 
 func _build_luxury_estate() -> void:
 	# Sheru's fictional, extravagant private estate.
@@ -206,6 +210,94 @@ func _build_showroom_bike(at: Vector3, paint: Color, model_name: String) -> void
 	label.position = Vector3(0, 1.65, 0)
 	bike.add_child(label)
 
+
+func _build_aircraft_showcase() -> void:
+	_add_box("Private hangar apron", Vector3(34, 0.02, -62), Vector3(34, 26, 0.12), Color(0.28, 0.3, 0.34), false)
+	_add_box("Hangar building", Vector3(34, 4.0, -79), Vector3(34, 8, 12), Color(0.38, 0.41, 0.47), false)
+	_add_box("Hangar opening", Vector3(34, 3.0, -72.8), Vector3(21, 6, 0.18), Color(0.07, 0.09, 0.13), false)
+	_build_private_jet(Vector3(27, 0.35, -54))
+	_build_helicopter(Vector3(42, 0.25, -55))
+	var hangar_sign := Label3D.new()
+	hangar_sign.text = "SHERU PRIVATE AVIATION"
+	hangar_sign.font_size = 34
+	hangar_sign.position = Vector3(34, 7.0, -72.6)
+	hangar_sign.modulate = Color(1.0, 0.78, 0.35)
+	add_child(hangar_sign)
+
+func _build_private_jet(at: Vector3) -> void:
+	var jet := Node3D.new()
+	jet.name = "Sheru Private Jet"
+	jet.position = at
+	add_child(jet)
+	var fuselage := MeshInstance3D.new()
+	var fuselage_mesh := CylinderMesh.new()
+	fuselage_mesh.top_radius = 0.55
+	fuselage_mesh.bottom_radius = 0.55
+	fuselage_mesh.height = 10.0
+	fuselage.mesh = fuselage_mesh
+	fuselage.rotation_degrees.x = 90
+	fuselage.material_override = _aviation_material(Color(0.86, 0.87, 0.9))
+	jet.add_child(fuselage)
+	var wings := MeshInstance3D.new()
+	var wing_mesh := BoxMesh.new()
+	wing_mesh.size = Vector3(12.0, 0.18, 2.0)
+	wings.mesh = wing_mesh
+	wings.position.y = -0.05
+	wings.material_override = _aviation_material(Color(0.74, 0.77, 0.82))
+	jet.add_child(wings)
+	var tail := MeshInstance3D.new()
+	var tail_mesh := BoxMesh.new()
+	tail_mesh.size = Vector3(3.2, 0.15, 1.5)
+	tail.mesh = tail_mesh
+	tail.position = Vector3(0, 0.8, 3.7)
+	tail.material_override = _aviation_material(Color(0.72, 0.53, 0.2))
+	jet.add_child(tail)
+	var jet_label := Label3D.new()
+	jet_label.text = "SKY PALACE"
+	jet_label.font_size = 20
+	jet_label.position = Vector3(0, 0.9, 0)
+	jet.add_child(jet_label)
+
+func _build_helicopter(at: Vector3) -> void:
+	var heli := Node3D.new()
+	heli.name = "Sheru Helicopter"
+	heli.position = at
+	add_child(heli)
+	var cabin := MeshInstance3D.new()
+	var cabin_mesh := SphereMesh.new()
+	cabin_mesh.radius = 1.0
+	cabin_mesh.height = 1.8
+	cabin.mesh = cabin_mesh
+	cabin.material_override = _aviation_material(Color(0.12, 0.17, 0.22))
+	cabin.position.y = 0.9
+	heli.add_child(cabin)
+	var rotor := MeshInstance3D.new()
+	var rotor_mesh := BoxMesh.new()
+	rotor_mesh.size = Vector3(7.0, 0.08, 0.2)
+	rotor.mesh = rotor_mesh
+	rotor.position.y = 2.0
+	rotor.material_override = _aviation_material(Color(0.75, 0.62, 0.36))
+	heli.add_child(rotor)
+	var tail := MeshInstance3D.new()
+	var tail_mesh := BoxMesh.new()
+	tail_mesh.size = Vector3(0.18, 0.18, 3.0)
+	tail.mesh = tail_mesh
+	tail.position = Vector3(0, 0.9, 2.0)
+	tail.material_override = _aviation_material(Color(0.12, 0.17, 0.22))
+	heli.add_child(tail)
+	var heli_label := Label3D.new()
+	heli_label.text = "SKY HAWK"
+	heli_label.font_size = 20
+	heli_label.position = Vector3(0, 2.6, 0)
+	heli.add_child(heli_label)
+
+func _aviation_material(color: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = 0.42
+	material.roughness = 0.3
+	return material
+
 func _build_luxury_car(at: Vector3, paint: Color, car_name: String) -> void:
 	var car := Node3D.new()
 	car.name = car_name
@@ -297,7 +389,9 @@ func _add_marker(at: Vector3) -> void:
 
 func _on_mission_area_body_entered(body: Node3D) -> void:
 	if body.name == "Player" and mission_label != null:
-		mission_label.text = "MISSION COMPLETE  •  Golden plaza discovered!"
+		mission_label.text = "MISSION COMPLETE  •  Golden plaza discovered!  +₹5,00,000"
+		if cash_label != null:
+			cash_label.text = "WALLET  ₹∞  •  BONUS +₹5,00,000"
 
 func _spawn_player() -> void:
 	var player := CharacterBody3D.new()
@@ -323,6 +417,11 @@ func _build_hud() -> void:
 	mission_label.text = "MISSION 01  •  Explore the golden plaza"
 	mission_label.add_theme_font_size_override("font_size", 13)
 	column.add_child(mission_label)
+	cash_label = Label.new()
+	cash_label.text = "WALLET  ₹∞  •  UNLIMITED FUNDS"
+	cash_label.add_theme_font_size_override("font_size", 13)
+	cash_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.35))
+	column.add_child(cash_label)
 
 	var controls := HBoxContainer.new()
 	controls.position = Vector2(24, -170)
@@ -330,10 +429,10 @@ func _build_hud() -> void:
 	controls.anchor_bottom = 1.0
 	controls.add_theme_constant_override("separation", 8)
 	layer.add_child(controls)
-	for action in ["move_left", "move_back", "move_forward", "move_right"]:
+	for action in ["move_left", "move_back", "move_forward", "move_right", "sprint"]:
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(66, 66)
-		button.text = {"move_left":"◀", "move_back":"▼", "move_forward":"▲", "move_right":"▶"}[action]
+		button.custom_minimum_size = Vector2(66, 66) if action != "sprint" else Vector2(76, 66)
+		button.text = {"move_left":"◀", "move_back":"▼", "move_forward":"▲", "move_right":"▶", "sprint":"RUN"}[action]
 		button.add_theme_font_size_override("font_size", 24)
 		button.button_down.connect(_press_action.bind(action))
 		button.button_up.connect(_release_action.bind(action))
