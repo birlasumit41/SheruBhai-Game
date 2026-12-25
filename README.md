@@ -14,7 +14,7 @@ An original, unofficial fan-made 3D mobile adventure prototype for Android, buil
 
 ## Planned features
 - Original character art and animations (subject to permissions)
-- Larger explorable city and interiors
+- Elite showroom with original supercar and superbike placeholders\n- Licensed real-world car and motorcycle collection (subject to permissions)\n- Larger explorable city and interiors
 - Vehicle exploration
 - Story missions, collectibles and rewards
 - Save/load and settings
