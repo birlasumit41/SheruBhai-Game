@@ -113,8 +113,9 @@ func _build_avatar() -> void:
 	beard.scale = Vector3(0.9, 0.48, 0.78)
 
 	# Gold watch and cuff details.
-	var watch_mesh := _mesh(avatar_root, BoxMesh.new(), Vector3(-0.42, 0.92, -0.01), gold, "Gold wristwatch")
-	watch_mesh.mesh.size = Vector3(0.13, 0.1, 0.14)
+	var watch_box := BoxMesh.new()
+	watch_box.size = Vector3(0.13, 0.1, 0.14)
+	_mesh(avatar_root, watch_box, Vector3(-0.42, 0.92, -0.01), gold, "Gold wristwatch")
 
 	# Pivoted arms and legs provide a readable walk/run cycle.
 	left_arm = Node3D.new()
