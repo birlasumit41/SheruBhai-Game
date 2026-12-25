@@ -8,6 +8,7 @@ var mansion_inside := false
 var mansion_button: Button
 
 func _ready() -> void:
+	_load_progress()
 	_configure_input()
 	_build_world()
 	_spawn_player()
@@ -626,9 +627,26 @@ func _on_mission_area_body_entered(body: Node3D, mission_title: String, reward_t
 	if body.name != "Player" or mission_label == null or completed_missions.has(mission_title):
 		return
 	completed_missions[mission_title] = true
+	_save_progress()
 	mission_label.text = "MISSION COMPLETE  •  " + mission_title + "  " + reward_text
 	if cash_label != null:
 		cash_label.text = "WALLET  ₹∞  •  LATEST BONUS " + reward_text
+
+
+func _load_progress() -> void:
+	var save_data := ConfigFile.new()
+	if save_data.load("user://sheru_progress.cfg") == OK:
+		var saved_missions = save_data.get_value("progress", "completed_missions", [])
+		for mission in saved_missions:
+			completed_missions[str(mission)] = true
+
+func _save_progress() -> void:
+	var save_data := ConfigFile.new()
+	var missions: Array[String] = []
+	for mission in completed_missions.keys():
+		missions.append(str(mission))
+	save_data.set_value("progress", "completed_missions", missions)
+	save_data.save("user://sheru_progress.cfg")
 
 func _spawn_player() -> void:
 	var player := CharacterBody3D.new()
