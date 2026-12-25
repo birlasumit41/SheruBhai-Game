@@ -42,8 +42,8 @@ docs/CONTROLS.md
 assets/README.md
 ```
 
-## Android
-The project is being designed for Android. Android export needs the matching Godot export templates and Android SDK/JDK configured in the build environment. An APK will only be called ready after a successful export and device testing.
+## Android APK
+Every push to `main` runs the Android debug export workflow. When it succeeds, open the [Android APK Actions](https://github.com/birlasumit41/SheruBhai-Game/actions/workflows/android-apk.yml), open the latest successful run, and download the `SheruBhai-Android-APK` artifact. The debug APK is for testing; it is not a signed store release. Test on a real Android device before treating the build as ready.
 
 ## License
 The original code and project documentation are licensed under the MIT License. Third-party assets, creator identity, trademarks, and likenesses are not included in that grant. See [LICENSE](LICENSE).
