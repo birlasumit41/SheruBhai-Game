@@ -404,7 +404,10 @@ func _build_riverside_park() -> void:
 	_add_box("Park central walking path", Vector3(-43, 0.035, -105), Vector3(5.5, 0.08, 42), Color(0.62, 0.57, 0.47), false)
 	_add_box("Park cross path", Vector3(-43, 0.04, -105), Vector3(29, 0.08, 4.5), Color(0.62, 0.57, 0.47), false)
 	_add_box("Park pond", Vector3(-51, 0.045, -111), Vector3(8.0, 0.08, 12.0), Color(0.06, 0.34, 0.52), false)
-	_add_box("Park pond stone edge", Vector3(-51, 0.12, -111), Vector3(8.8, 0.12, 12.8), Color(0.57, 0.55, 0.48), false)
+	_add_box("Pond north stone rim", Vector3(-51, 0.12, -117.2), Vector3(8.8, 0.12, 0.4), Color(0.57, 0.55, 0.48), false)
+	_add_box("Pond south stone rim", Vector3(-51, 0.12, -104.8), Vector3(8.8, 0.12, 0.4), Color(0.57, 0.55, 0.48), false)
+	_add_box("Pond west stone rim", Vector3(-55.2, 0.12, -111), Vector3(0.4, 0.12, 12.8), Color(0.57, 0.55, 0.48), false)
+	_add_box("Pond east stone rim", Vector3(-46.8, 0.12, -111), Vector3(0.4, 0.12, 12.8), Color(0.57, 0.55, 0.48), false)
 	for z in [-121.0, -113.0, -97.0, -89.0]:
 		_build_tree(Vector3(-57, 0.0, z))
 		_build_tree(Vector3(-29, 0.0, z))
