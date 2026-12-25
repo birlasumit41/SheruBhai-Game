@@ -1,1 +1,49 @@
-# SheruBhai-Game
+# 🦁 Sheru Bhai: The Don — Open-World Prototype
+
+An original, unofficial fan-made 3D mobile adventure prototype for Android, built with **Godot 4**.
+
+> This is a community-made project, not an official game. It is not affiliated with or endorsed by the Instagram creator. The current prototype uses a placeholder avatar; use of a creator's name, likeness, voice, logos, or other protected material requires permission.
+
+## Current build
+- Godot 4 project scaffold
+- Third-person 3D player controller
+- Follow camera
+- Procedurally-created prototype city block
+- Touch-friendly on-screen movement controls
+- A simple first exploration objective
+
+## Planned features
+- Original character art and animations (subject to permissions)
+- Larger explorable city and interiors
+- Vehicle exploration
+- Story missions, collectibles and rewards
+- Save/load and settings
+- Android performance and device testing
+
+## Getting started
+1. Install **Godot Engine 4.3 or newer**.
+2. Clone or download this repository.
+3. In Godot, choose **Import** and select `project.godot`.
+4. Open the project and press **F6/F5** (or the Play button).
+
+## Controls
+- **Desktop:** WASD / arrow keys to move; mouse or touch-drag to orbit camera.
+- **Mobile:** use the on-screen directional pad; drag the right side of the screen to rotate the camera.
+
+See [docs/CONTROLS.md](docs/CONTROLS.md) and [ROADMAP.md](ROADMAP.md).
+
+## Project structure
+```
+project.godot
+scenes/Main.tscn
+scripts/main.gd
+scripts/player.gd
+docs/CONTROLS.md
+assets/README.md
+```
+
+## Android
+The project is being designed for Android. Android export needs the matching Godot export templates and Android SDK/JDK configured in the build environment. An APK will only be called ready after a successful export and device testing.
+
+## License
+The original code and project documentation are licensed under the MIT License. Third-party assets, creator identity, trademarks, and likenesses are not included in that grant. See [LICENSE](LICENSE).
