@@ -20,16 +20,33 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.3
+    env:
+      ANDROID_HOME: /usr/lib/android-sdk
+      ANDROID_SDK_ROOT: /usr/lib/android-sdk
+      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           lfs: true
 
-      - name: Verify Android SDK and export templates
+      - name: Install and verify Android SDK components
         run: |
-          test -x /usr/lib/jvm/java-17-openjdk-amd64/bin/java
-          test -d /usr/lib/android-sdk/platform-tools
+          set -eu
+          test -x "$JAVA_HOME/bin/java"
+          test -d "$ANDROID_HOME"
+          SDKMANAGER="$(find /usr/lib/android-sdk /opt/android-sdk /root -type f -name sdkmanager 2>/dev/null | head -n 1 || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::Android sdkmanager was not found in the build image."
+            find /usr/lib/android-sdk -maxdepth 4 -type d 2>/dev/null | sort | head -n 100 || true
+            exit 1
+          fi
+          chmod +x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          test -d "$ANDROID_HOME/platform-tools"
+          test -d "$ANDROID_HOME/platforms/android-33"
+          test -d "$ANDROID_HOME/build-tools/33.0.2"
           test -f /root/debug.keystore
           test -d /root/.local/share/godot/export_templates/4.3.stable
           mkdir -p ~/.local/share/godot/export_templates ~/.config/godot
@@ -43,15 +60,20 @@ jobs:
           export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
           export/android/debug_keystore = "/root/debug.keystore"
           EOF
+          echo "Installed Android SDK packages:"
+          ls -1 "$ANDROID_HOME/build-tools"
+          ls -1 "$ANDROID_HOME/platforms"
 
       - name: Import and validate project
         run: godot --headless --editor --path . --quit
 
       - name: Export Android debug APK
         run: |
+          set -eu
           mkdir -p build/android
           godot --headless --verbose --path . --export-debug "Android Debug" build/android/SheruBhai-debug.apk
           test -s build/android/SheruBhai-debug.apk
+          ls -lh build/android/SheruBhai-debug.apk
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
