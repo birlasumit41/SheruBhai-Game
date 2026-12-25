@@ -58,6 +58,7 @@ func _build_world() -> void:
 	_add_box("Mission plaza", Vector3(0, 0.02, -28), Vector3(7, 0.12, 7), Color(0.56, 0.43, 0.22), false)
 	_add_marker(Vector3(0, 0.3, -28))
 	_build_luxury_estate()
+	_build_estate_exterior()
 	_build_supercar_showroom()
 	_build_aircraft_showcase()
 	_build_city_details()
@@ -85,6 +86,85 @@ func _build_luxury_estate() -> void:
 	_build_luxury_car(Vector3(-7, 0.15, -29), Color(0.72, 0.08, 0.08), "Red supercar")
 	_build_luxury_car(Vector3(0, 0.15, -29), Color(0.08, 0.1, 0.14), "Black luxury car")
 	_build_luxury_car(Vector3(7, 0.15, -29), Color(0.78, 0.68, 0.36), "Gold supercar")
+
+
+func _build_estate_exterior() -> void:
+	# Grand forecourt, landscaped gardens and perimeter details.
+	_add_box("West garden walkway", Vector3(-15.0, 0.045, -47.0), Vector3(5.0, 0.08, 23.0), Color(0.48, 0.45, 0.39), false)
+	_add_box("East garden walkway", Vector3(15.0, 0.045, -47.0), Vector3(5.0, 0.08, 23.0), Color(0.48, 0.45, 0.39), false)
+	_add_box("Front grand approach", Vector3(0, 0.055, -39.5), Vector3(8.0, 0.1, 9.0), Color(0.57, 0.52, 0.43), false)
+	_add_box("West flower garden", Vector3(-19.0, 0.08, -47.0), Vector3(2.8, 0.16, 17.0), Color(0.13, 0.27, 0.15), false)
+	_add_box("East flower garden", Vector3(19.0, 0.08, -47.0), Vector3(2.8, 0.16, 17.0), Color(0.13, 0.27, 0.15), false)
+
+	# Monumental circular fountain in the arrival court.
+	var fountain_base := MeshInstance3D.new()
+	var base_mesh := CylinderMesh.new()
+	base_mesh.top_radius = 3.1
+	base_mesh.bottom_radius = 3.5
+	base_mesh.height = 0.55
+	fountain_base.mesh = base_mesh
+	fountain_base.position = Vector3(0, 0.38, -39.0)
+	fountain_base.material_override = _aviation_material(Color(0.72, 0.66, 0.54))
+	add_child(fountain_base)
+	var fountain_water := MeshInstance3D.new()
+	var water_mesh := CylinderMesh.new()
+	water_mesh.top_radius = 2.8
+	water_mesh.bottom_radius = 2.8
+	water_mesh.height = 0.12
+	fountain_water.mesh = water_mesh
+	fountain_water.position = Vector3(0, 0.68, -39.0)
+	var water_material := StandardMaterial3D.new()
+	water_material.albedo_color = Color(0.08, 0.48, 0.67, 0.82)
+	water_material.metallic = 0.35
+	water_material.roughness = 0.16
+	fountain_water.material_override = water_material
+	add_child(fountain_water)
+	var fountain_column := MeshInstance3D.new()
+	var column_mesh := CylinderMesh.new()
+	column_mesh.top_radius = 0.48
+	column_mesh.bottom_radius = 0.7
+	column_mesh.height = 1.45
+	fountain_column.mesh = column_mesh
+	fountain_column.position = Vector3(0, 1.35, -39.0)
+	fountain_column.material_override = _aviation_material(Color(0.8, 0.62, 0.27))
+	add_child(fountain_column)
+	var fountain_light := OmniLight3D.new()
+	fountain_light.position = Vector3(0, 2.5, -39.0)
+	fountain_light.light_color = Color(0.42, 0.72, 1.0)
+	fountain_light.light_energy = 0.8
+	fountain_light.omni_range = 10.0
+	add_child(fountain_light)
+
+	# Symmetrical palms and clipped ornamental hedges.
+	for z in [-34.0, -42.0, -51.0, -59.0]:
+		_build_tree(Vector3(-21.0, 0.0, z))
+		_build_tree(Vector3(21.0, 0.0, z))
+	for z in [-36.0, -45.0, -54.0]:
+		_add_box("West trimmed hedge", Vector3(-17.0, 0.65, z), Vector3(1.3, 1.3, 3.2), Color(0.08, 0.25, 0.13), false)
+		_add_box("East trimmed hedge", Vector3(17.0, 0.65, z), Vector3(1.3, 1.3, 3.2), Color(0.08, 0.25, 0.13), false)
+
+	# Low perimeter walls with gold-capped gate columns.
+	_add_box("Estate west boundary wall", Vector3(-23.5, 0.9, -49.0), Vector3(0.45, 1.8, 32.0), Color(0.72, 0.66, 0.55), true)
+	_add_box("Estate east boundary wall", Vector3(23.5, 0.9, -49.0), Vector3(0.45, 1.8, 32.0), Color(0.72, 0.66, 0.55), true)
+	for x in [-8.5, 8.5]:
+		_add_box("Grand gate stone column", Vector3(x, 2.2, -32.0), Vector3(1.0, 4.4, 1.0), Color(0.78, 0.7, 0.55), false)
+		_add_box("Grand gate gold cap", Vector3(x, 4.5, -32.0), Vector3(1.25, 0.22, 1.25), Color(0.84, 0.65, 0.27), false)
+	for x in [-19.0, -12.0, 12.0, 19.0]:
+		var path_light := OmniLight3D.new()
+		path_light.position = Vector3(x, 1.5, -43.0)
+		path_light.light_color = Color(1.0, 0.76, 0.42)
+		path_light.light_energy = 0.55
+		path_light.omni_range = 6.0
+		add_child(path_light)
+		_add_box("Garden lamp pedestal", Vector3(x, 0.65, -43.0), Vector3(0.32, 1.3, 0.32), Color(0.2, 0.18, 0.15), false)
+		_add_box("Garden lamp gold crown", Vector3(x, 1.35, -43.0), Vector3(0.55, 0.16, 0.55), Color(0.82, 0.62, 0.25), false)
+
+	var estate_name := Label3D.new()
+	estate_name.text = "THE SHERU ESTATE  •  PRIVATE RESIDENCE"
+	estate_name.font_size = 25
+	estate_name.position = Vector3(0, 5.8, -31.65)
+	estate_name.modulate = Color(1.0, 0.82, 0.48)
+	add_child(estate_name)
 
 
 func _build_mansion_shell() -> void:
