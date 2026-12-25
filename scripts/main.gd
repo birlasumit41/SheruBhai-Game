@@ -74,19 +74,35 @@ func _add_box(label: String, at: Vector3, size: Vector3, color: Color, solid: bo
 		root.add_child(collision)
 
 func _add_marker(at: Vector3) -> void:
+	var mission_area := Area3D.new()
+	mission_area.name = "GoldenPlazaMission"
+	mission_area.position = at
+	mission_area.collision_layer = 0
+	mission_area.collision_mask = 1
+	var trigger_shape := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 2.4
+	trigger_shape.shape = sphere
+	mission_area.add_child(trigger_shape)
+	mission_area.body_entered.connect(_on_mission_area_body_entered)
+	add_child(mission_area)
+
 	var marker := MeshInstance3D.new()
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = 0.7
 	mesh.bottom_radius = 0.7
 	mesh.height = 0.12
 	marker.mesh = mesh
-	marker.position = at
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(1.0, 0.72, 0.18)
 	mat.emission_enabled = true
 	mat.emission = Color(0.7, 0.35, 0.04)
 	marker.material_override = mat
-	add_child(marker)
+	mission_area.add_child(marker)
+
+func _on_mission_area_body_entered(body: Node3D) -> void:
+	if body.name == "Player" and mission_label != null:
+		mission_label.text = "MISSION COMPLETE  •  Golden plaza discovered!"
 
 func _spawn_player() -> void:
 	var player := CharacterBody3D.new()
