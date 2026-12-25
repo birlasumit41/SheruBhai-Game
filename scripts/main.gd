@@ -4,6 +4,8 @@ const PlayerScript = preload("res://scripts/player.gd")
 var mission_label: Label
 var cash_label: Label
 var player_controller: Node
+var mansion_inside := false
+var mansion_button: Button
 
 func _ready() -> void:
 	_configure_input()
@@ -63,14 +65,13 @@ func _build_world() -> void:
 func _build_luxury_estate() -> void:
 	# Sheru's fictional, extravagant private estate.
 	_add_box("Estate lawn", Vector3(0, -0.02, -49), Vector3(48, 0.12, 34), Color(0.12, 0.31, 0.19), false)
-	_add_box("Grand mansion", Vector3(0, 4.0, -54), Vector3(27, 8, 15), Color(0.82, 0.77, 0.65), true)
-	_add_box("Mansion upper wing", Vector3(0, 9.0, -54), Vector3(18, 3, 11), Color(0.91, 0.85, 0.72), true)
-	_add_box("Mansion roof", Vector3(0, 10.8, -54), Vector3(20, 0.6, 13), Color(0.16, 0.18, 0.24), false)
-	_add_box("Grand entrance", Vector3(0, 2.2, -45.9), Vector3(5, 4.4, 0.5), Color(0.28, 0.18, 0.12), false)
+	_build_mansion_shell()
+	_build_mansion_interior()
+	_add_box("Grand entrance canopy", Vector3(0, 4.7, -45.5), Vector3(8, 0.35, 2.2), Color(0.16, 0.17, 0.22), false)
 	for x in [-10.0, -5.0, 5.0, 10.0]:
 		_add_box("Gold mansion pillar", Vector3(x, 2.2, -45.6), Vector3(0.55, 4.4, 0.55), Color(0.82, 0.61, 0.22), false)
-	for x in [-8.0, -4.0, 0.0, 4.0, 8.0]:
-		_add_box("Mansion window", Vector3(x, 5.0, -46.35), Vector3(1.8, 2.2, 0.12), Color(0.12, 0.22, 0.32), false)
+	for x in [-9.0, -5.0, 5.0, 9.0]:
+		_add_box("Mansion front window", Vector3(x, 4.6, -46.43), Vector3(2.2, 2.5, 0.12), Color(0.12, 0.22, 0.32), false)
 	_add_box("Infinity pool", Vector3(0, 0.12, -37), Vector3(17, 0.18, 5), Color(0.08, 0.48, 0.68), false)
 	_add_box("Estate driveway", Vector3(0, 0.02, -31.5), Vector3(24, 0.12, 7), Color(0.28, 0.28, 0.3), false)
 	_add_box("Golden estate gate", Vector3(0, 2.0, -32), Vector3(16, 4, 0.35), Color(0.72, 0.48, 0.13), false)
@@ -84,6 +85,77 @@ func _build_luxury_estate() -> void:
 	_build_luxury_car(Vector3(-7, 0.15, -29), Color(0.72, 0.08, 0.08), "Red supercar")
 	_build_luxury_car(Vector3(0, 0.15, -29), Color(0.08, 0.1, 0.14), "Black luxury car")
 	_build_luxury_car(Vector3(7, 0.15, -29), Color(0.78, 0.68, 0.36), "Gold supercar")
+
+
+func _build_mansion_shell() -> void:
+	# Open-roof mansion shell keeps the interior visible and explorable.
+	_add_box("Mansion foundation", Vector3(0, 0.08, -54), Vector3(27, 0.25, 15), Color(0.72, 0.66, 0.56), true)
+	_add_box("Mansion left wall", Vector3(-13.25, 4.0, -54), Vector3(0.5, 8.0, 15), Color(0.82, 0.77, 0.65), true)
+	_add_box("Mansion right wall", Vector3(13.25, 4.0, -54), Vector3(0.5, 8.0, 15), Color(0.82, 0.77, 0.65), true)
+	_add_box("Mansion rear wall", Vector3(0, 4.0, -61.25), Vector3(27, 8.0, 0.5), Color(0.82, 0.77, 0.65), true)
+	_add_box("Mansion front left wall", Vector3(-9.0, 4.0, -46.5), Vector3(9, 8.0, 0.5), Color(0.82, 0.77, 0.65), true)
+	_add_box("Mansion front right wall", Vector3(9.0, 4.0, -46.5), Vector3(9, 8.0, 0.5), Color(0.82, 0.77, 0.65), true)
+	_add_box("Mansion front lintel", Vector3(0, 7.0, -46.5), Vector3(9, 2.0, 0.5), Color(0.82, 0.77, 0.65), true)
+	_add_box("Mansion roofline left", Vector3(-13.0, 8.15, -54), Vector3(1.0, 0.3, 15.5), Color(0.16, 0.18, 0.24), false)
+	_add_box("Mansion roofline right", Vector3(13.0, 8.15, -54), Vector3(1.0, 0.3, 15.5), Color(0.16, 0.18, 0.24), false)
+	_add_box("Mansion rear roofline", Vector3(0, 8.15, -61.0), Vector3(27, 0.3, 0.8), Color(0.16, 0.18, 0.24), false)
+	_add_box("Mansion front roofline", Vector3(0, 8.15, -46.8), Vector3(27, 0.3, 0.8), Color(0.16, 0.18, 0.24), false)
+
+func _build_mansion_interior() -> void:
+	var marble := _aviation_material(Color(0.78, 0.75, 0.68))
+	marble.roughness = 0.28
+	_add_box("Grand lobby marble floor", Vector3(0, 0.23, -53.8), Vector3(25.8, 0.12, 13.8), Color(0.72, 0.7, 0.66), false)
+	_add_box("Royal center carpet", Vector3(0, 0.31, -52.0), Vector3(7.0, 0.08, 5.0), Color(0.42, 0.035, 0.055), false)
+	_add_box("Gold carpet border", Vector3(0, 0.36, -52.0), Vector3(7.2, 0.035, 5.2), Color(0.78, 0.58, 0.2), false)
+	_add_box("Lobby feature wall", Vector3(0, 3.4, -60.8), Vector3(10, 5.8, 0.25), Color(0.22, 0.18, 0.16), false)
+	var crest := Label3D.new()
+	crest.text = "SHERU  •  THE DON"
+	crest.font_size = 42
+	crest.position = Vector3(0, 4.1, -60.55)
+	crest.modulate = Color(1.0, 0.78, 0.34)
+	add_child(crest)
+	_add_box("Lobby sofa left", Vector3(-7.2, 0.9, -51.5), Vector3(4.2, 0.85, 1.5), Color(0.22, 0.08, 0.07), false)
+	_add_box("Lobby sofa right", Vector3(7.2, 0.9, -51.5), Vector3(4.2, 0.85, 1.5), Color(0.22, 0.08, 0.07), false)
+	_add_box("Lobby coffee table", Vector3(0, 0.62, -50.5), Vector3(2.8, 0.25, 1.4), Color(0.42, 0.25, 0.12), false)
+	_add_box("Coffee table gold top", Vector3(0, 0.78, -50.5), Vector3(2.9, 0.08, 1.5), Color(0.82, 0.64, 0.28), false)
+	_add_box("Cinema room carpet", Vector3(-8.2, 0.32, -58.0), Vector3(8.5, 0.08, 5.2), Color(0.12, 0.1, 0.16), false)
+	_add_box("Cinema screen", Vector3(-8.2, 2.8, -60.4), Vector3(5.8, 3.0, 0.12), Color(0.025, 0.04, 0.08), false)
+	_add_box("Cinema sofa", Vector3(-8.2, 0.85, -55.5), Vector3(5.5, 0.9, 1.5), Color(0.12, 0.16, 0.25), false)
+	_add_box("Private office desk", Vector3(8.0, 0.8, -58.3), Vector3(4.5, 0.25, 1.8), Color(0.26, 0.14, 0.07), false)
+	_add_box("Office desk gold trim", Vector3(8.0, 0.96, -58.3), Vector3(4.55, 0.06, 1.85), Color(0.8, 0.61, 0.25), false)
+	_add_box("Executive chair", Vector3(8.0, 0.9, -56.7), Vector3(1.2, 1.2, 1.0), Color(0.16, 0.07, 0.06), false)
+	_add_box("Bedroom bed base", Vector3(8.0, 0.55, -50.0), Vector3(5.0, 0.55, 3.2), Color(0.22, 0.13, 0.11), false)
+	_add_box("Bedroom mattress", Vector3(8.0, 0.9, -50.0), Vector3(4.8, 0.25, 3.0), Color(0.88, 0.84, 0.73), false)
+	_add_box("Bedroom headboard", Vector3(8.0, 1.8, -48.35), Vector3(5.2, 1.8, 0.25), Color(0.3, 0.17, 0.1), false)
+	_add_box("Kitchen island", Vector3(-8.0, 0.85, -49.0), Vector3(4.5, 0.9, 1.5), Color(0.42, 0.42, 0.43), false)
+	_add_box("Kitchen island top", Vector3(-8.0, 1.34, -49.0), Vector3(4.6, 0.12, 1.6), Color(0.86, 0.83, 0.75), false)
+	for x in [-9.0, 0.0, 9.0]:
+		_add_box("Gold interior pillar", Vector3(x, 3.7, -54.0), Vector3(0.28, 7.0, 0.28), Color(0.78, 0.58, 0.22), false)
+		_add_box("Gold ceiling beam", Vector3(x, 7.55, -54.0), Vector3(0.45, 0.18, 13.5), Color(0.78, 0.58, 0.22), false)
+	for z in [-58.0, -54.0, -50.0]:
+		var chandelier := OmniLight3D.new()
+		chandelier.position = Vector3(0, 6.8, z)
+		chandelier.light_color = Color(1.0, 0.76, 0.42)
+		chandelier.light_energy = 0.7
+		chandelier.omni_range = 8.0
+		add_child(chandelier)
+		_add_box("Chandelier gold stem", Vector3(0, 6.55, z), Vector3(0.12, 0.7, 0.12), Color(0.82, 0.62, 0.24), false)
+		_add_box("Chandelier cross arms", Vector3(0, 6.2, z), Vector3(1.5, 0.12, 0.12), Color(0.82, 0.62, 0.24), false)
+	var room_sign := Label3D.new()
+	room_sign.text = "GRAND LOBBY     •     PRIVATE CINEMA     •     EXECUTIVE OFFICE"
+	room_sign.font_size = 18
+	room_sign.position = Vector3(0, 2.0, -47.2)
+	room_sign.modulate = Color(0.95, 0.82, 0.55)
+	add_child(room_sign)
+
+func _toggle_mansion_access() -> void:
+	if player_controller == null:
+		return
+	mansion_inside = not mansion_inside
+	player_controller.global_position = Vector3(0, 0.2, -53.5) if mansion_inside else Vector3(0, 0.2, -43.5)
+	player_controller.velocity = Vector3.ZERO
+	mansion_button.text = "EXIT MANSION" if mansion_inside else "ENTER MANSION"
+	mission_label.text = "Welcome to Sheru Estate" if mansion_inside else "Explore Sheru Estate"
 
 func _build_supercar_showroom() -> void:
 	# Original, unbranded display models. Real makes/models require appropriate licenses.
@@ -501,6 +573,12 @@ func _build_hud() -> void:
 	vehicle_button.add_theme_font_size_override("font_size", 13)
 	vehicle_button.pressed.connect(_toggle_player_vehicle)
 	controls.add_child(vehicle_button)
+	mansion_button = Button.new()
+	mansion_button.custom_minimum_size = Vector2(112, 60)
+	mansion_button.text = "ENTER MANSION"
+	mansion_button.add_theme_font_size_override("font_size", 13)
+	mansion_button.pressed.connect(_toggle_mansion_access)
+	controls.add_child(mansion_button)
 
 
 func _toggle_player_vehicle() -> void:
