@@ -16,17 +16,62 @@ func _ready() -> void:
 	_build_camera()
 
 func _build_placeholder_avatar() -> void:
+	# Original stylized lion mascot placeholder; not a likeness of a real person.
+	var outfit := StandardMaterial3D.new()
+	outfit.albedo_color = Color(0.91, 0.91, 0.96)
+	outfit.roughness = 0.72
+	var body_mesh := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
 	capsule.radius = 0.42
 	capsule.height = 1.8
-	var body_mesh := MeshInstance3D.new()
 	body_mesh.mesh = capsule
 	body_mesh.position.y = 0.9
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.82, 0.82, 0.88)
-	material.roughness = 0.82
-	body_mesh.material_override = material
+	body_mesh.material_override = outfit
 	add_child(body_mesh)
+
+	var mane_material := StandardMaterial3D.new()
+	mane_material.albedo_color = Color(0.78, 0.61, 0.31)
+	var mane := MeshInstance3D.new()
+	var mane_mesh := SphereMesh.new()
+	mane_mesh.radius = 0.53
+	mane_mesh.height = 1.06
+	mane.mesh = mane_mesh
+	mane.position = Vector3(0, 1.65, 0)
+	mane.material_override = mane_material
+	add_child(mane)
+
+	var face_material := StandardMaterial3D.new()
+	face_material.albedo_color = Color(0.94, 0.78, 0.53)
+	var face := MeshInstance3D.new()
+	var face_mesh := SphereMesh.new()
+	face_mesh.radius = 0.36
+	face_mesh.height = 0.72
+	face.mesh = face_mesh
+	face.position = Vector3(0, 1.68, -0.27)
+	face.material_override = face_material
+	add_child(face)
+
+	var dark_material := StandardMaterial3D.new()
+	dark_material.albedo_color = Color(0.035, 0.045, 0.065)
+	var glasses := MeshInstance3D.new()
+	var glasses_mesh := BoxMesh.new()
+	glasses_mesh.size = Vector3(0.58, 0.13, 0.08)
+	glasses.mesh = glasses_mesh
+	glasses.position = Vector3(0, 1.78, -0.59)
+	glasses.material_override = dark_material
+	add_child(glasses)
+
+	var gold_material := StandardMaterial3D.new()
+	gold_material.albedo_color = Color(0.95, 0.66, 0.16)
+	gold_material.metallic = 0.72
+	var chain := MeshInstance3D.new()
+	var chain_mesh := TorusMesh.new()
+	chain_mesh.inner_radius = 0.34
+	chain_mesh.outer_radius = 0.40
+	chain.mesh = chain_mesh
+	chain.position = Vector3(0, 1.22, 0)
+	chain.material_override = gold_material
+	add_child(chain)
 
 	var shape := CapsuleShape3D.new()
 	shape.radius = 0.42
