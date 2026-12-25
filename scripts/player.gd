@@ -19,6 +19,7 @@ var right_arm: Node3D
 var left_leg: Node3D
 var right_leg: Node3D
 var walk_phase: float = 0.0
+var vehicle_wheels: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	_build_avatar()
@@ -179,6 +180,7 @@ func _build_vehicle_visual() -> void:
 			wheel_mesh.height = 0.2
 			var wheel := _mesh(vehicle_visual, wheel_mesh, Vector3(x, 0.35, z), _material(Color(0.02, 0.025, 0.03)), "Wheel")
 			wheel.rotation.z = PI / 2.0
+			vehicle_wheels.append(wheel)
 
 func toggle_vehicle() -> void:
 	vehicle_mode = not vehicle_mode
@@ -213,6 +215,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		walk_phase = lerp(walk_phase, 0.0, min(delta * 8.0, 1.0))
 	_update_walk_animation()
+	if vehicle_mode:
+		var travel_speed := Vector2(velocity.x, velocity.z).length()
+		for wheel in vehicle_wheels:
+			wheel.rotation.x += travel_speed * delta * 0.9
 	_update_camera_pivot()
 	move_and_slide()
 
