@@ -56,12 +56,14 @@ func _build_world() -> void:
 		_add_box("Right building %d" % i, Vector3(15, 0, z - 4), Vector3(9, 6 + float((i + 1) % 3) * 2, 8), Color(0.48, 0.36, 0.31), true)
 
 	_add_box("Mission plaza", Vector3(0, 0.02, -28), Vector3(7, 0.12, 7), Color(0.56, 0.43, 0.22), false)
-	_add_marker(Vector3(0, 0.3, -28))
+	_add_marker(Vector3(0, 0.3, -28), "Golden plaza discovered!", "+₹5,00,000")
 	_build_luxury_estate()
 	_build_estate_exterior()
 	_build_supercar_showroom()
 	_build_aircraft_showcase()
 	_build_city_details()
+	_add_marker(Vector3(0, 0.3, -73), "Elite motor gallery explored!", "+₹10,00,000")
+	_add_marker(Vector3(34, 0.3, -62), "Private aviation hangar discovered!", "+₹25,00,000")
 
 func _build_luxury_estate() -> void:
 	# Sheru's fictional, extravagant private estate.
@@ -569,25 +571,27 @@ func _add_box(label: String, at: Vector3, size: Vector3, color: Color, solid: bo
 		collision.shape = shape
 		root.add_child(collision)
 
-func _add_marker(at: Vector3) -> void:
+var completed_missions: Dictionary = {}
+
+func _add_marker(at: Vector3, mission_title: String, reward_text: String) -> void:
 	var mission_area := Area3D.new()
-	mission_area.name = "GoldenPlazaMission"
+	mission_area.name = mission_title.replace(" ", "") + "Mission"
 	mission_area.position = at
 	mission_area.collision_layer = 0
 	mission_area.collision_mask = 1
 	var trigger_shape := CollisionShape3D.new()
 	var sphere := SphereShape3D.new()
-	sphere.radius = 2.4
+	sphere.radius = 2.8
 	trigger_shape.shape = sphere
 	mission_area.add_child(trigger_shape)
-	mission_area.body_entered.connect(_on_mission_area_body_entered)
+	mission_area.body_entered.connect(_on_mission_area_body_entered.bind(mission_title, reward_text))
 	add_child(mission_area)
 
 	var marker := MeshInstance3D.new()
 	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.7
-	mesh.bottom_radius = 0.7
-	mesh.height = 0.12
+	mesh.top_radius = 0.85
+	mesh.bottom_radius = 0.85
+	mesh.height = 0.16
 	marker.mesh = mesh
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(1.0, 0.72, 0.18)
@@ -595,12 +599,20 @@ func _add_marker(at: Vector3) -> void:
 	mat.emission = Color(0.7, 0.35, 0.04)
 	marker.material_override = mat
 	mission_area.add_child(marker)
+	var beacon := OmniLight3D.new()
+	beacon.position.y = 1.2
+	beacon.light_color = Color(1.0, 0.68, 0.2)
+	beacon.light_energy = 0.65
+	beacon.omni_range = 5.0
+	mission_area.add_child(beacon)
 
-func _on_mission_area_body_entered(body: Node3D) -> void:
-	if body.name == "Player" and mission_label != null:
-		mission_label.text = "MISSION COMPLETE  •  Golden plaza discovered!  +₹5,00,000"
-		if cash_label != null:
-			cash_label.text = "WALLET  ₹∞  •  BONUS +₹5,00,000"
+func _on_mission_area_body_entered(body: Node3D, mission_title: String, reward_text: String) -> void:
+	if body.name != "Player" or mission_label == null or completed_missions.has(mission_title):
+		return
+	completed_missions[mission_title] = true
+	mission_label.text = "MISSION COMPLETE  •  " + mission_title + "  " + reward_text
+	if cash_label != null:
+		cash_label.text = "WALLET  ₹∞  •  LATEST BONUS " + reward_text
 
 func _spawn_player() -> void:
 	var player := CharacterBody3D.new()
