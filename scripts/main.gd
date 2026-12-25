@@ -384,12 +384,12 @@ func _build_city_details() -> void:
 	# third-person camera without adding physics or expensive materials.
 	for i in range(18):
 		var z := -3.0 - float(i) * 9.0
-		_add_box("Main avenue lane dash %02d" % i, Vector3(0, 0.012, z), Vector3(0.16, 0.025, 3.4), Color(0.82, 0.79, 0.67), false)
+		_add_box("Main avenue lane dash %02d" % i, Vector3(0, -0.0275, z), Vector3(0.16, 0.025, 3.4), Color(0.82, 0.79, 0.67), false)
 
 	# A compact zebra crossing marks the central junction.
 	for i in range(7):
 		var x := -4.5 + float(i) * 1.5
-		_add_box("Junction crossing stripe %02d" % i, Vector3(x, 0.014, -23.5), Vector3(0.82, 0.028, 2.1), Color(0.86, 0.86, 0.82), false)
+		_add_box("Junction crossing stripe %02d" % i, Vector3(x, -0.026, -23.5), Vector3(0.82, 0.028, 2.1), Color(0.86, 0.86, 0.82), false)
 
 	# Low curbs separate the avenue from the pedestrian edges.
 	_add_box("West avenue curb", Vector3(-6.2, 0.08, -35.0), Vector3(0.22, 0.22, 180.0), Color(0.48, 0.49, 0.52), false)
