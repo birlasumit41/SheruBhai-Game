@@ -52,6 +52,7 @@ func _build_world() -> void:
 	_add_box("Mission plaza", Vector3(0, 0.02, -28), Vector3(7, 0.12, 7), Color(0.56, 0.43, 0.22), false)
 	_add_marker(Vector3(0, 0.3, -28))
 	_build_luxury_estate()
+	_build_supercar_showroom()
 
 func _build_luxury_estate() -> void:
 	# Sheru's fictional, extravagant private estate.
@@ -77,6 +78,133 @@ func _build_luxury_estate() -> void:
 	_build_luxury_car(Vector3(-7, 0.15, -29), Color(0.72, 0.08, 0.08), "Red supercar")
 	_build_luxury_car(Vector3(0, 0.15, -29), Color(0.08, 0.1, 0.14), "Black luxury car")
 	_build_luxury_car(Vector3(7, 0.15, -29), Color(0.78, 0.68, 0.36), "Gold supercar")
+
+func _build_supercar_showroom() -> void:
+	# Original, unbranded display models. Real makes/models require appropriate licenses.
+	_add_box("Luxury showroom floor", Vector3(0, 0.015, -73), Vector3(44, 0.12, 24), Color(0.19, 0.21, 0.25), false)
+	_add_box("Showroom back wall", Vector3(0, 4.0, -84.5), Vector3(44, 8, 0.5), Color(0.24, 0.25, 0.3), false)
+	_add_box("Showroom sign panel", Vector3(0, 6.5, -84.1), Vector3(17, 1.6, 0.25), Color(0.08, 0.09, 0.12), false)
+	var title := Label3D.new()
+	title.text = "SHERU ELITE MOTOR GALLERY"
+	title.font_size = 42
+	title.position = Vector3(0, 6.5, -83.9)
+	title.modulate = Color(1.0, 0.78, 0.35)
+	add_child(title)
+	var car_specs := [
+		["Apex V12", Color(0.78, 0.06, 0.07)],
+		["Velox GT", Color(0.08, 0.1, 0.15)],
+		["Regal Phantom", Color(0.78, 0.75, 0.65)],
+		["Strada R", Color(0.1, 0.25, 0.55)],
+		["Volt E-1", Color(0.18, 0.48, 0.42)],
+		["Titan SUV", Color(0.3, 0.31, 0.34)]
+	]
+	for i in range(car_specs.size()):
+		var x := -15.0 + float(i % 3) * 15.0
+		var z := -67.0 - float(i / 3) * 10.0
+		_build_showroom_car(Vector3(x, 0.15, z), car_specs[i][1], car_specs[i][0])
+	var bike_specs := [
+		["Apex superbike", Color(0.8, 0.08, 0.06)],
+		["Shadow streetfighter", Color(0.08, 0.09, 0.12)],
+		["Touring 900", Color(0.72, 0.65, 0.3)],
+		["Track R", Color(0.12, 0.32, 0.72)]
+	]
+	for i in range(bike_specs.size()):
+		var x := -12.0 + float(i) * 8.0
+		_build_showroom_bike(Vector3(x, 0.1, -87.0), bike_specs[i][1], bike_specs[i][0])
+
+func _build_showroom_car(at: Vector3, paint: Color, model_name: String) -> void:
+	var car := Node3D.new()
+	car.name = model_name
+	car.position = at
+	add_child(car)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = paint
+	material.metallic = 0.62
+	material.roughness = 0.22
+	var body := MeshInstance3D.new()
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(3.0, 0.62, 5.0)
+	body.mesh = body_mesh
+	body.material_override = material
+	body.position.y = 0.65
+	car.add_child(body)
+	var cabin := MeshInstance3D.new()
+	var cabin_mesh := BoxMesh.new()
+	cabin_mesh.size = Vector3(2.2, 0.8, 2.2)
+	cabin.mesh = cabin_mesh
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.035, 0.07, 0.11)
+	cabin.material_override = glass
+	cabin.position = Vector3(0, 1.32, -0.2)
+	car.add_child(cabin)
+	for x in [-1.48, 1.48]:
+		for z in [-1.65, 1.65]:
+			var wheel := MeshInstance3D.new()
+			var wheel_mesh := CylinderMesh.new()
+			wheel_mesh.top_radius = 0.43
+			wheel_mesh.bottom_radius = 0.43
+			wheel_mesh.height = 0.24
+			wheel.mesh = wheel_mesh
+			wheel.rotation_degrees.z = 90
+			wheel.position = Vector3(x, 0.4, z)
+			var rubber := StandardMaterial3D.new()
+			rubber.albedo_color = Color(0.02, 0.025, 0.03)
+			wheel.material_override = rubber
+			car.add_child(wheel)
+	var label := Label3D.new()
+	label.text = model_name
+	label.font_size = 24
+	label.position = Vector3(0, 2.0, 0)
+	car.add_child(label)
+
+func _build_showroom_bike(at: Vector3, paint: Color, model_name: String) -> void:
+	var bike := Node3D.new()
+	bike.name = model_name
+	bike.position = at
+	add_child(bike)
+	var frame_material := StandardMaterial3D.new()
+	frame_material.albedo_color = paint
+	frame_material.metallic = 0.5
+	var frame := MeshInstance3D.new()
+	var frame_mesh := BoxMesh.new()
+	frame_mesh.size = Vector3(0.22, 0.42, 1.35)
+	frame.mesh = frame_mesh
+	frame.position.y = 0.72
+	frame.material_override = frame_material
+	bike.add_child(frame)
+	for z in [-0.72, 0.72]:
+		var wheel := MeshInstance3D.new()
+		var wheel_mesh := TorusMesh.new()
+		wheel_mesh.inner_radius = 0.3
+		wheel_mesh.outer_radius = 0.38
+		wheel.mesh = wheel_mesh
+		wheel.rotation_degrees.x = 90
+		wheel.position = Vector3(0, 0.38, z)
+		var rubber := StandardMaterial3D.new()
+		rubber.albedo_color = Color(0.02, 0.025, 0.03)
+		wheel.material_override = rubber
+		bike.add_child(wheel)
+		var hub := MeshInstance3D.new()
+		var hub_mesh := CylinderMesh.new()
+		hub_mesh.top_radius = 0.1
+		hub_mesh.bottom_radius = 0.1
+		hub_mesh.height = 0.12
+		hub.mesh = hub_mesh
+		hub.rotation_degrees.z = 90
+		hub.position = Vector3(0, 0.38, z)
+		bike.add_child(hub)
+	var seat := MeshInstance3D.new()
+	var seat_mesh := BoxMesh.new()
+	seat_mesh.size = Vector3(0.48, 0.16, 0.55)
+	seat.mesh = seat_mesh
+	seat.position = Vector3(0, 1.02, 0.05)
+	seat.material_override = frame_material
+	bike.add_child(seat)
+	var label := Label3D.new()
+	label.text = model_name
+	label.font_size = 22
+	label.position = Vector3(0, 1.65, 0)
+	bike.add_child(label)
 
 func _build_luxury_car(at: Vector3, paint: Color, car_name: String) -> void:
 	var car := Node3D.new()
