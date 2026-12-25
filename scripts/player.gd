@@ -54,73 +54,90 @@ func _sphere(parent: Node3D, at: Vector3, radius: float, material: Material, nod
 	return _mesh(parent, mesh, at, material, node_name)
 
 func _build_avatar() -> void:
-	# Original stylized 3D human character; not a real-person likeness.
+	# Original 3D gentleman protagonist. The final character name is intentionally undecided.
 	avatar_root = Node3D.new()
-	avatar_root.name = "SheruStyled3DCharacter"
+	avatar_root.name = "OriginalGentlemanCharacter"
 	add_child(avatar_root)
 
-	var shirt := _material(Color(0.88, 0.86, 0.78))
-	var pants := _material(Color(0.10, 0.12, 0.17))
-	var skin := _material(Color(0.66, 0.43, 0.29))
-	var hair := _material(Color(0.035, 0.028, 0.025))
-	var shoes := _material(Color(0.035, 0.035, 0.04))
-	var gold := _material(Color(0.92, 0.65, 0.16), 0.24, 0.78)
-	var shades := _material(Color(0.018, 0.025, 0.035), 0.18, 0.25)
+	var suit := _material(Color(0.035, 0.045, 0.075), 0.42, 0.12)
+	var shirt := _material(Color(0.91, 0.9, 0.84), 0.62)
+	var pants := _material(Color(0.045, 0.052, 0.075), 0.55)
+	var skin := _material(Color(0.66, 0.43, 0.29), 0.72)
+	var hair := _material(Color(0.025, 0.022, 0.02), 0.58)
+	var shoes := _material(Color(0.018, 0.02, 0.026), 0.22, 0.28)
+	var gold := _material(Color(0.88, 0.64, 0.24), 0.24, 0.72)
+	var tie_material := _material(Color(0.32, 0.035, 0.055), 0.38, 0.08)
+	var face_detail := _material(Color(0.045, 0.035, 0.03), 0.48)
 
-	# Torso, waist and neck.
-	_capsule(avatar_root, Vector3(0, 1.22, 0), 0.34, 0.92, shirt, "Ivory shirt")
-	_capsule(avatar_root, Vector3(0, 0.72, 0), 0.29, 0.48, pants, "Dark trousers")
+	# Tailored dark jacket, white shirt and burgundy tie.
+	_capsule(avatar_root, Vector3(0, 1.22, 0), 0.36, 0.98, suit, "Tailored suit jacket")
+	_capsule(avatar_root, Vector3(0, 0.72, 0), 0.29, 0.48, pants, "Suit trousers")
 	_capsule(avatar_root, Vector3(0, 1.72, 0), 0.105, 0.22, skin, "Neck")
+	var shirt_front := BoxMesh.new()
+	shirt_front.size = Vector3(0.25, 0.62, 0.075)
+	_mesh(avatar_root, shirt_front, Vector3(0, 1.25, -0.326), shirt, "White shirt front")
+	var tie_mesh := BoxMesh.new()
+	tie_mesh.size = Vector3(0.105, 0.48, 0.075)
+	_mesh(avatar_root, tie_mesh, Vector3(0, 1.22, -0.382), tie_material, "Burgundy tie")
+	var tie_knot := BoxMesh.new()
+	tie_knot.size = Vector3(0.12, 0.11, 0.08)
+	_mesh(avatar_root, tie_knot, Vector3(0, 1.52, -0.38), tie_material, "Tie knot")
+	var lapel_mesh := BoxMesh.new()
+	lapel_mesh.size = Vector3(0.13, 0.48, 0.07)
+	var left_lapel := _mesh(avatar_root, lapel_mesh, Vector3(-0.16, 1.43, -0.355), suit, "Left jacket lapel")
+	left_lapel.rotation.z = -0.28
+	var right_lapel := _mesh(avatar_root, lapel_mesh, Vector3(0.16, 1.43, -0.355), suit, "Right jacket lapel")
+	right_lapel.rotation.z = 0.28
+	for y in [1.12, 1.28]:
+		var button_mesh := SphereMesh.new()
+		button_mesh.radius = 0.025
+		button_mesh.height = 0.05
+		_mesh(avatar_root, button_mesh, Vector3(0.19, y, -0.355), gold, "Jacket button")
 
-	# Head, hair, ears and a neat stylized beard.
+	# Face, neat swept hair and subtle facial features.
 	_sphere(avatar_root, Vector3(0, 1.98, 0), 0.245, skin, "Head")
-	_sphere(avatar_root, Vector3(0, 2.12, 0.015), 0.255, hair, "Hair")
-	_sphere(avatar_root, Vector3(-0.25, 1.98, 0), 0.075, skin, "Left ear")
-	_sphere(avatar_root, Vector3(0.25, 1.98, 0), 0.075, skin, "Right ear")
-	var beard := _sphere(avatar_root, Vector3(0, 1.84, -0.055), 0.19, hair, "Short beard")
-	beard.scale = Vector3(0.9, 0.58, 0.78)
+	var hair_cap := _sphere(avatar_root, Vector3(0, 2.12, 0.018), 0.255, hair, "Swept hairstyle")
+	hair_cap.scale = Vector3(1.0, 0.62, 1.0)
+	_sphere(avatar_root, Vector3(-0.25, 1.98, 0), 0.07, skin, "Left ear")
+	_sphere(avatar_root, Vector3(0.25, 1.98, 0), 0.07, skin, "Right ear")
+	var eye_mesh := SphereMesh.new()
+	eye_mesh.radius = 0.025
+	eye_mesh.height = 0.05
+	_mesh(avatar_root, eye_mesh, Vector3(-0.085, 2.015, -0.226), face_detail, "Left eye")
+	_mesh(avatar_root, eye_mesh, Vector3(0.085, 2.015, -0.226), face_detail, "Right eye")
+	var nose_mesh := SphereMesh.new()
+	nose_mesh.radius = 0.035
+	nose_mesh.height = 0.07
+	_mesh(avatar_root, nose_mesh, Vector3(0, 1.96, -0.245), skin, "Nose")
+	var beard := _sphere(avatar_root, Vector3(0, 1.84, -0.055), 0.17, hair, "Neat short beard")
+	beard.scale = Vector3(0.9, 0.48, 0.78)
 
-	# Sunglasses sit on the front (-Z) side of the face.
-	var glasses_mesh := BoxMesh.new()
-	glasses_mesh.size = Vector3(0.43, 0.085, 0.045)
-	_mesh(avatar_root, glasses_mesh, Vector3(0, 2.015, -0.225), shades, "Sunglasses")
-	var lens_mesh := BoxMesh.new()
-	lens_mesh.size = Vector3(0.17, 0.09, 0.055)
-	_mesh(avatar_root, lens_mesh, Vector3(-0.115, 2.015, -0.25), shades, "Left lens")
-	_mesh(avatar_root, lens_mesh, Vector3(0.115, 2.015, -0.25), shades, "Right lens")
+	# Gold watch and cuff details.
+	var watch_mesh := _mesh(avatar_root, BoxMesh.new(), Vector3(-0.42, 0.92, -0.01), gold, "Gold wristwatch")
+	watch_mesh.mesh.size = Vector3(0.13, 0.1, 0.14)
 
-	# Gold chain and pendant.
-	var chain_mesh := TorusMesh.new()
-	chain_mesh.inner_radius = 0.20
-	chain_mesh.outer_radius = 0.235
-	var chain := _mesh(avatar_root, chain_mesh, Vector3(0, 1.48, -0.015), gold, "Gold chain")
-	chain.rotation.x = 1.12
-	var pendant_mesh := BoxMesh.new()
-	pendant_mesh.size = Vector3(0.11, 0.14, 0.045)
-	_mesh(avatar_root, pendant_mesh, Vector3(0, 1.30, -0.235), gold, "Gold pendant")
-
-	# Pivoted arms allow a visible walk/run cycle.
+	# Pivoted arms and legs provide a readable walk/run cycle.
 	left_arm = Node3D.new()
 	left_arm.position = Vector3(-0.40, 1.52, 0)
 	avatar_root.add_child(left_arm)
-	_capsule(left_arm, Vector3(0, -0.27, 0), 0.115, 0.68, shirt, "Left sleeve and arm")
+	_capsule(left_arm, Vector3(0, -0.27, 0), 0.12, 0.68, suit, "Left suit sleeve")
 	_sphere(left_arm, Vector3(0, -0.62, 0), 0.105, skin, "Left hand")
 	right_arm = Node3D.new()
 	right_arm.position = Vector3(0.40, 1.52, 0)
 	avatar_root.add_child(right_arm)
-	_capsule(right_arm, Vector3(0, -0.27, 0), 0.115, 0.68, shirt, "Right sleeve and arm")
+	_capsule(right_arm, Vector3(0, -0.27, 0), 0.12, 0.68, suit, "Right suit sleeve")
 	_sphere(right_arm, Vector3(0, -0.62, 0), 0.105, skin, "Right hand")
 
 	left_leg = Node3D.new()
 	left_leg.position = Vector3(-0.16, 0.62, 0)
 	avatar_root.add_child(left_leg)
-	_capsule(left_leg, Vector3(0, -0.25, 0), 0.14, 0.68, pants, "Left leg")
-	_capsule(left_leg, Vector3(0, -0.57, -0.07), 0.12, 0.25, shoes, "Left shoe")
+	_capsule(left_leg, Vector3(0, -0.25, 0), 0.14, 0.68, pants, "Left trouser leg")
+	_capsule(left_leg, Vector3(0, -0.57, -0.07), 0.12, 0.25, shoes, "Left polished shoe")
 	right_leg = Node3D.new()
 	right_leg.position = Vector3(0.16, 0.62, 0)
 	avatar_root.add_child(right_leg)
-	_capsule(right_leg, Vector3(0, -0.25, 0), 0.14, 0.68, pants, "Right leg")
-	_capsule(right_leg, Vector3(0, -0.57, -0.07), 0.12, 0.25, shoes, "Right shoe")
+	_capsule(right_leg, Vector3(0, -0.25, 0), 0.14, 0.68, pants, "Right trouser leg")
+	_capsule(right_leg, Vector3(0, -0.57, -0.07), 0.12, 0.25, shoes, "Right polished shoe")
 
 	var shape := CapsuleShape3D.new()
 	shape.radius = 0.36
