@@ -2,8 +2,8 @@
 config_version=5
 
 [application]
-config/name="Sheru Bhai: The Don"
-config/description="Unofficial fan-made open-world mobile adventure prototype."
+config/name="Open World Adventure Prototype"
+config/description="Original open-world mobile adventure prototype."
 config/version="0.1.0"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 run/main_scene="res://scenes/Main.tscn"
