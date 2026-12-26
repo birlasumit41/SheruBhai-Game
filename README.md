@@ -13,11 +13,12 @@ An original 3D mobile adventure prototype for Android, built with **Godot 4.3**.
 - Private aviation hangar with jet and helicopter displays
 - Driveable showcase car prototype
 - Unlimited fictional-money wallet HUD
-- Four discoverable one-time missions:
+- Five discoverable one-time missions:
   - Golden Plaza — ₹5,00,000 reward
   - Elite Motor Gallery — ₹10,00,000 reward
   - Private Aviation Hangar — ₹25,00,000 reward
   - Riverside Park — ₹15,00,000 reward
+  - Khandwa Naka District — ₹7,50,000 reward
 - Keyboard controls for desktop testing and touch controls for Android
 
 ## Planned improvements
@@ -47,6 +48,6 @@ The GitHub Actions workflow exports a debug APK for device testing. A successful
 ## Project notes
 
 - Engine: Godot 4.3
-- Android package: `com.sherubhai.thedon` (kept stable to preserve installed-app identity until a package migration is planned)
+- Android package: `com.sherubhai.thedon` (legacy technical application ID; a package migration will be planned separately to avoid breaking existing installs)
 - Rendering: Mobile-compatible GL Compatibility renderer
 - This is a prototype, not a finished commercial release.
