@@ -65,6 +65,7 @@ func _build_world() -> void:
 	_build_aircraft_showcase()
 	_build_city_details()
 	_build_khandwa_naka_district()
+	_build_local_landmarks()
 	_build_riverside_park()
 	_add_marker(Vector3(0, 0.3, -73), "Elite motor gallery explored!", "+₹10,00,000")
 	_add_marker(Vector3(-42, 0.3, -104), "Riverside park discovered!", "+₹15,00,000")
@@ -518,6 +519,51 @@ func _build_city_details() -> void:
 	_add_box("East avenue curb", Vector3(6.2, 0.08, -35.0), Vector3(0.22, 0.22, 180.0), Color(0.48, 0.49, 0.52), false)
 
 
+func _build_local_landmarks() -> void:
+	# Nearby Khandwa Naka references are recreated as lightweight fictionalized landmarks.
+	# Their placement is game-world composition, not a surveyed 1:1 map.
+	_add_box("Queens College campus forecourt", Vector3(-43.0, 0.035, -31.0), Vector3(25.0, 0.1, 20.0), Color(0.42, 0.43, 0.39), false)
+	_add_box("Queens College main block", Vector3(-43.0, 3.7, -34.0), Vector3(17.0, 7.4, 10.0), Color(0.72, 0.66, 0.54), true)
+	_add_box("Queens College entrance portico", Vector3(-43.0, 2.5, -28.7), Vector3(7.0, 5.0, 0.8), Color(0.84, 0.77, 0.62), false)
+	_add_box("Queens College campus west wall", Vector3(-56.0, 1.0, -31.0), Vector3(0.35, 2.0, 22.0), Color(0.65, 0.61, 0.52), true)
+	_add_box("Queens College campus east wall", Vector3(-30.0, 1.0, -31.0), Vector3(0.35, 2.0, 22.0), Color(0.65, 0.61, 0.52), true)
+	_add_box("Queens College campus rear wall", Vector3(-43.0, 1.0, -42.0), Vector3(26.0, 2.0, 0.35), Color(0.65, 0.61, 0.52), true)
+	_add_box("Queens College gate left pillar", Vector3(-48.0, 1.7, -20.0), Vector3(0.8, 3.4, 0.8), Color(0.78, 0.68, 0.49), false)
+	_add_box("Queens College gate right pillar", Vector3(-38.0, 1.7, -20.0), Vector3(0.8, 3.4, 0.8), Color(0.78, 0.68, 0.49), false)
+	_add_box("Queens College gate canopy", Vector3(-43.0, 3.5, -20.0), Vector3(11.0, 0.35, 1.0), Color(0.20, 0.23, 0.29), false)
+	var college_sign := Label3D.new()
+	college_sign.text = "QUEENS COLLEGE"
+	college_sign.font_size = 28
+	college_sign.position = Vector3(-43.0, 4.1, -19.35)
+	college_sign.modulate = Color(1.0, 0.86, 0.57)
+	add_child(college_sign)
+	for x in [-52.0, -34.0]:
+		_build_tree(Vector3(x, 0.0, -24.0))
+		_build_streetlight(Vector3(x, 0.0, -17.0))
+
+	# A small neighbourhood shrine gives the residential edge a local landmark.
+	_add_box("Neighbourhood temple plinth", Vector3(68.0, 0.22, -44.0), Vector3(9.0, 0.44, 8.0), Color(0.72, 0.61, 0.43), false)
+	_add_box("Neighbourhood temple hall", Vector3(68.0, 2.2, -44.0), Vector3(6.0, 4.0, 5.5), Color(0.78, 0.66, 0.49), true)
+	_add_box("Temple entrance", Vector3(68.0, 1.55, -41.15), Vector3(1.6, 2.7, 0.16), Color(0.28, 0.18, 0.12), false)
+	var temple_spire := MeshInstance3D.new()
+	var temple_spire_mesh := CylinderMesh.new()
+	temple_spire_mesh.top_radius = 0.18
+	temple_spire_mesh.bottom_radius = 1.35
+	temple_spire_mesh.height = 3.0
+	temple_spire.mesh = temple_spire_mesh
+	temple_spire.position = Vector3(68.0, 5.65, -44.0)
+	temple_spire.material_override = _aviation_material(Color(0.78, 0.42, 0.19))
+	add_child(temple_spire)
+	var temple_sign := Label3D.new()
+	temple_sign.text = "LOCAL TEMPLE"
+	temple_sign.font_size = 20
+	temple_sign.position = Vector3(68.0, 3.9, -40.95)
+	temple_sign.modulate = Color(1.0, 0.88, 0.65)
+	add_child(temple_sign)
+	_build_tree(Vector3(61.0, 0.0, -47.0))
+	_build_tree(Vector3(75.0, 0.0, -47.0))
+
+
 func _build_riverside_park() -> void:
 	# A quiet green district gives the city a contrasting exploration space.
 	_add_box("Riverside park lawn", Vector3(-43, -0.035, -105), Vector3(34, 0.1, 48), Color(0.13, 0.34, 0.2), false)
@@ -543,7 +589,7 @@ func _build_riverside_park() -> void:
 		add_child(park_light)
 		_build_streetlight(Vector3(x, 0.0, -105.0))
 	var park_sign := Label3D.new()
-	park_sign.text = "RIVERSIDE GARDENS"
+	park_sign.text = "BILAWALI LAKE  •  GREEN BELT"
 	park_sign.font_size = 32
 	park_sign.position = Vector3(-43, 3.2, -82.0)
 	park_sign.modulate = Color(0.88, 1.0, 0.82)
