@@ -725,8 +725,10 @@ func _add_box(label: String, at: Vector3, size: Vector3, color: Color, solid: bo
 		root.add_child(collision)
 
 var completed_missions: Dictionary = {}
+var total_missions := 0
 
 func _add_marker(at: Vector3, mission_title: String, reward_text: String) -> void:
+	total_missions += 1
 	var mission_area := Area3D.new()
 	mission_area.name = mission_title.replace(" ", "") + "Mission"
 	mission_area.position = at
@@ -789,7 +791,6 @@ func _on_mission_area_body_entered(body: Node3D, mission_title: String, reward_t
 func _update_mission_progress() -> void:
 	if progress_label == null:
 		return
-	var total_missions := 5
 	var completed_count := completed_missions.size()
 	progress_label.text = "DISCOVERIES  %d / %d" % [completed_count, total_missions]
 
