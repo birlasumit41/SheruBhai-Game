@@ -456,6 +456,23 @@ func _build_khandwa_naka_district() -> void:
 	bus_sign.modulate = Color(0.75, 0.9, 1.0)
 	add_child(bus_sign)
 
+	# Road-surface detailing for the fictionalized Khandwa Naka colony connector.
+	# Keep markings as lightweight meshes so the Android scene stays inexpensive.
+	for x in range(20, 61, 8):
+		_add_box("Colony road centre dash %02d" % x, Vector3(float(x), 0.006, -26.0), Vector3(4.0, 0.018, 0.12), Color(0.82, 0.81, 0.72), false)
+	_add_box("Colony road north edge line", Vector3(39.0, 0.004, -29.35), Vector3(43.0, 0.014, 0.10), Color(0.72, 0.72, 0.67), false)
+	_add_box("Colony road south edge line", Vector3(39.0, 0.004, -22.65), Vector3(43.0, 0.014, 0.10), Color(0.72, 0.72, 0.67), false)
+	# Uneven footpaths and shallow open-drain covers suggest a lived-in side street.
+	_add_box("Colony north footpath", Vector3(39.0, 0.08, -31.0), Vector3(48.0, 0.16, 1.8), Color(0.43, 0.42, 0.38), false)
+	_add_box("Colony south footpath", Vector3(39.0, 0.08, -21.0), Vector3(48.0, 0.16, 1.8), Color(0.43, 0.42, 0.38), false)
+	for x in [22.0, 34.0, 46.0, 58.0]:
+		_add_box("Colony drain cover", Vector3(x, 0.17, -29.9), Vector3(1.2, 0.035, 0.55), Color(0.24, 0.25, 0.25), false)
+		_add_box("Colony drain cover south", Vector3(x, 0.17, -22.1), Vector3(1.2, 0.035, 0.55), Color(0.24, 0.25, 0.25), false)
+	# A low, broad speed table makes the residential connector feel distinct.
+	_add_box("Colony traffic calming table", Vector3(39.0, 0.045, -26.0), Vector3(4.2, 0.09, 7.6), Color(0.35, 0.34, 0.31), false)
+	for x in [37.0, 39.0, 41.0]:
+		_add_box("Colony speed table stripe", Vector3(x, 0.096, -26.0), Vector3(0.72, 0.018, 7.3), Color(0.88, 0.82, 0.61), false)
+
 	# A compact tea stall and an auto-rickshaw stand are fictional set dressing.
 	_add_box("Tea stall counter", Vector3(-8.5, 0.72, -39.0), Vector3(2.4, 1.1, 1.4), Color(0.40, 0.20, 0.10), false)
 	_add_box("Tea stall canopy", Vector3(-8.5, 1.65, -39.0), Vector3(2.8, 0.18, 1.8), Color(0.72, 0.28, 0.12), false)
